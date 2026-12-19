@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimboSliceDMG — Project Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090c14;
+            background-image:
+                radial-gradient(at 15% 10%, rgba(56, 189, 248, 0.12) 0px, transparent 45%),
+                radial-gradient(at 85% 15%, rgba(245, 184, 65, 0.10) 0px, transparent 45%);
+            color: #e2e8f0;
+        }
+
+        .glass-card {
+            background: rgba(17, 23, 38, 0.82);
+            border: 1px solid rgba(71, 85, 105, 0.35);
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245, 184, 65, 0.55);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+        }
+
+        .filter-btn.active {
+            background: #f5b841;
+            color: #0f172a;
+            border-color: #f5b841;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <nav class="w-full border-b border-slate-800/80 bg-[#090c14]/80 backdrop-blur-md sticky top-0 z-20">
+        <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center font-extrabold text-slate-950 shadow-lg">
+                    TS
+                </div>
+                <span class="font-bold text-lg tracking-tight text-slate-100 group-hover:text-amber-300 transition-colors">
+                    TimboSliceDMG
+                </span>
+            </a>
+
+            <div class="flex items-center gap-4 text-sm font-medium">
+                <a href="#projects" class="text-slate-300 hover:text-amber-300 transition-colors">Projects</a>
+                <a href="https://github.com/TimboSliceDMG" target="_blank" rel="noopener noreferrer"
+                   class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 transition-colors">
+                    GitHub Profile ↗
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="max-w-5xl mx-auto px-5 pt-16 pb-12 w-full">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Building web apps, tools &amp; browser games
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
+            Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">TimboSliceDMG</span>.
+        </h1>
+        <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Welcome to my project hub. Here you'll find interactive browser games, local web apps, and experiments I've built and deployed directly from GitHub.
+        </p>
+    </header>
+
+    <!-- Projects Section -->
+    <main id="projects" class="max-w-5xl mx-auto px-5 pb-20 w-full flex-1">
+        <!-- Section Header & Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <h2 class="text-2xl font-bold text-white">Featured Projects</h2>
+            <div class="flex items-center gap-2">
+                <button class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="all">
+                    All
+                </button>
+                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="game">
+                    Games
+                </button>
+                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="app">
+                    Web Apps
+                </button>
+            </div>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- PROJECT 1: DRAGON TRAP -->
+            <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="game">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl">
+                            🐉
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            Browser Game
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Dragon Trap</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        A 2D top-down dark-fantasy block-pushing game with 5 handcrafted chambers, live BFS territory tracking, elemental dragon attacks, power-ups, and 3-star ratings.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 mb-6">
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">HTML5 Canvas</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">JavaScript</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Web Audio</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                    <a href="https://timboslicedmg.github.io/dragon-trap/" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
+                        Play Live ↗
+                    </a>
+                    <a href="https://github.com/TimboSliceDMG/dragon-trap" target="_blank" rel="noopener noreferrer"
+                       class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                        Code
+                    </a>
+                </div>
+            </article>
+
+            <!-- PROJECT 2: BETHLEHEM WING TRACKER -->
+            <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="app">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-rose-500/20 border border-orange-400/30 flex items-center justify-center text-2xl">
+                            🍗
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                            Web App
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Bethlehem Wing Tracker</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        A local directory and tracker for finding, comparing, and keeping up with the best wing spots and specials around Bethlehem, PA.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 mb-6">
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Web App</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Local Guide</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                    <!-- Update this href if your Wing Tracker is hosted on Netlify or a custom URL -->
+                    <a href="https://timboslicedmg.github.io/bethlehem-wing-tracker/" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
+                        Launch App ↗
+                    </a>
+                    <a href="https://github.com/TimboSliceDMG/bethlehem-wing-tracker" target="_blank" rel="noopener noreferrer"
+                       class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                        Code
+                    </a>
+                </div>
+            </article>
+
+            <!-- ADD NEW PROJECT CARD HERE: Copy one of the <article> blocks above to add more projects -->
+            <article class="project-card rounded-2xl p-6 border border-dashed border-slate-700/80 bg-slate-900/30 flex flex-col items-center justify-center text-center min-h-[260px]" data-category="all">
+                <div class="w-12 h-12 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-xl mb-3 text-slate-400">
+                    ＋
+                </div>
+                <h3 class="text-base font-bold text-slate-300 mb-1">Next Project Coming Soon</h3>
+                <p class="text-slate-500 text-xs max-w-[220px]">
+                    More apps and browser games are on the way. Check back soon or follow along on GitHub.
+                </p>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>© <span id="year"></span> TimboSliceDMG</span>
+            <span>Hosted on GitHub Pages</span>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Category filter buttons
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+
+                cards.forEach(card => {
+                    const cat = card.dataset.category;
+                    if (filter === 'all' || cat === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
