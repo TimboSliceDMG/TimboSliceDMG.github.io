@@ -3,13 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TimboMakes — Project Portfolio</title>
+    <title>TimboMakes — Creative Technologist Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: #090c14;
@@ -30,6 +34,19 @@
             transform: translateY(-4px);
             border-color: rgba(245, 184, 65, 0.55);
             box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+        }
+
+        .glass-card-v2 {
+            background: linear-gradient(160deg, rgba(20, 28, 48, 0.92), rgba(15, 21, 36, 0.86));
+            border: 1px solid rgba(245, 184, 65, 0.32);
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .glass-card-v2:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245, 184, 65, 0.72);
+            box-shadow: 0 22px 45px -15px rgba(245, 184, 65, 0.16);
         }
 
         .filter-btn.active {
@@ -60,7 +77,8 @@
             </a>
 
             <div class="flex items-center gap-4 text-sm font-medium">
-                <a href="#projects" class="text-slate-300 hover:text-amber-300 transition-colors">Projects</a>
+                <a href="#v2-projects" class="text-slate-300 hover:text-amber-300 transition-colors">V2</a>
+                <a href="#v1-projects" class="text-slate-300 hover:text-amber-300 transition-colors">V1</a>
                 <!-- Uncomment these once your channels are live:
                 <a href="https://twitch.tv/TimboMakes" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-purple-400 transition-colors">Twitch</a>
                 <a href="https://youtube.com/@TimboMakes" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-rose-400 transition-colors">YouTube</a>
@@ -74,205 +92,343 @@
     </nav>
 
     <!-- Hero Section -->
-    <header class="max-w-5xl mx-auto px-5 pt-16 pb-12 w-full">
+    <header class="max-w-5xl mx-auto px-5 pt-16 pb-10 w-full">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-4">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Vibe coding web apps, tools, 3D assets &amp; browser games
+            Creative Technologist • Interactive 3D, WebGL &amp; Modern Web Apps
         </div>
         <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
             Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">TimboMakes</span>.
         </h1>
-        <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Welcome to my project hub. I build interactive browser games, local web apps, low-poly 3D assets, and vibe-coded experiments—deployed directly from GitHub and built live along the way.
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed mb-6">
+            I'm a Creative Technologist crafting interactive 3D web experiences, real-time WebGL environments, motion-choreographed interfaces, and procedural Web Audio tools. I bridge visual design, custom Blender asset pipelines, and modular frontend engineering to turn playful ideas into tactile, 60fps browser experiences.
         </p>
+
+        <!-- Current Stack Strip -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-slate-500 font-semibold uppercase tracking-wider mr-1">V2 Stack:</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">React + TypeScript</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Vite</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Tailwind CSS</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Three.js / R3F</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">GSAP</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Web Audio API</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Blender</span>
+        </div>
     </header>
 
     <!-- Projects Section -->
     <main id="projects" class="max-w-5xl mx-auto px-5 pb-20 w-full flex-1">
-        <!-- Section Header & Filter Tabs -->
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <h2 class="text-2xl font-bold text-white">Featured Projects</h2>
+        <!-- Global Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-slate-800/80">
             <div class="flex flex-wrap items-center gap-2">
                 <button class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="all">
-                    All
+                    All Projects
                 </button>
-                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="game">
-                    Games
+                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="v2">
+                    V2 Only
+                </button>
+                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="v1">
+                    V1 Only
+                </button>
+                <span class="hidden sm:inline-block w-px h-4 bg-slate-800 mx-1"></span>
+                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="3d">
+                    3D &amp; WebGL
                 </button>
                 <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="app">
                     Web Apps
                 </button>
-                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="3d">
-                    3D Assets
+                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="game">
+                    Games
                 </button>
             </div>
         </div>
 
-        <!-- Project Cards Grid -->
-        <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-            <!-- PROJECT 1: DRAGON TRAP -->
-            <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="game">
+        <!-- ==================== V2 PROJECTS (CURRENT STACK) ==================== -->
+        <section id="v2-projects" class="project-section mb-16 scroll-mt-24">
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
                 <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl">
-                            🐉
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                            Browser Game
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950">
+                            V2
                         </span>
+                        <h2 class="text-2xl font-bold text-white">Current Stack Builds</h2>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Dragon Trap</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                        A 2D top-down dark-fantasy block-pushing game with 5 handcrafted chambers, live BFS territory tracking, elemental dragon attacks, power-ups, and 3-star ratings.
+                    <p class="text-slate-400 text-sm">
+                        Modular, production-grade interactive 3D and web projects built with React, TypeScript, Vite, Tailwind CSS, React Three Fiber, GSAP &amp; Web Audio.
                     </p>
-                    <div class="flex flex-wrap gap-1.5 mb-6">
-                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">HTML5 Canvas</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">JavaScript</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Web Audio</span>
-                    </div>
                 </div>
-                <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                    <a href="https://timboslicedmg.github.io/dragon-trap/" target="_blank" rel="noopener noreferrer"
-                       class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                        Play Live ↗
-                    </a>
-                    <a href="https://github.com/TimboSliceDMG/dragon-trap" target="_blank" rel="noopener noreferrer"
-                       class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                        Code
-                    </a>
-                </div>
-            </article>
+            </div>
 
-            <!-- PROJECT 2: BETHLEHEM WING TRACKER -->
-            <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="app">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- V2 PROJECT 1: KAIZEN GARDEN V2 -->
+                <article class="project-card glass-card-v2 rounded-2xl p-6 flex flex-col justify-between" data-version="v2" data-category="app 3d">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-500/25 border border-amber-400/40 flex items-center justify-center text-2xl">
+                                ⛩️
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">
+                                    V2
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                                    3D Web App
+                                </span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Kaizen Garden v2</h3>
+                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
+                            An interactive 3D Kyoto Zen courtyard and mindful habit tracker featuring a 7-stage evolving procedural Bonsai, dynamic raked sand textures, 8 unlockable 3D relics, GSAP camera choreography, and a procedural Web Audio sound engine.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">React + TS</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Three.js (R3F)</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">GSAP</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Web Audio</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Tailwind CSS</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                        <a href="https://kaizen-garden-v2.netlify.app/" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
+                            Launch 3D App ↗
+                        </a>
+                        <a href="https://github.com/TimboSliceDMG/kaizen-garden-v2" target="_blank" rel="noopener noreferrer"
+                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                            Code
+                        </a>
+                    </div>
+                </article>
+
+                <!-- NEXT V2 BUILD PLACEHOLDER -->
+                <article class="project-card rounded-2xl p-6 flex flex-col justify-between border border-dashed border-slate-700/80 bg-slate-900/35" data-version="v2" data-category="placeholder">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-800/70 border border-slate-700/80 flex items-center justify-center text-2xl text-slate-400">
+                                ✨
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                                In Development
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-200 mb-2">More V2 Projects Incoming</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            New interactive 3D scenes, Blender-to-WebGL showcases, and creative web apps built on the React + TypeScript + R3F + GSAP stack are currently in the works.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/60 text-xs text-slate-500 font-medium">
+                        Stay tuned on GitHub for upcoming V2 launches →
+                    </div>
+                </article>
+
+                <!-- ADD NEW V2 PROJECT CARD HERE: Copy the Kaizen Garden v2 <article> block above -->
+
+            </div>
+        </section>
+
+        <!-- ==================== V1 PROJECTS (ARCHIVE / EARLY BUILDS) ==================== -->
+        <section id="v1-projects" class="project-section scroll-mt-24">
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
                 <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-rose-500/20 border border-orange-400/30 flex items-center justify-center text-2xl">
-                            🍗
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                            Web App
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-slate-800 text-slate-300 border border-slate-700">
+                            V1
                         </span>
+                        <h2 class="text-2xl font-bold text-white">Original Builds &amp; Prototypes</h2>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Bethlehem Wing Tracker</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                        A local directory and tracker for finding, comparing, and keeping up with the best wing spots and specials around Bethlehem, PA.
+                    <p class="text-slate-400 text-sm">
+                        The first wave of browser games, local web apps, and 3D prop showcases built with vanilla HTML5 Canvas, SVG, JavaScript, and early experiments.
                     </p>
-                    <div class="flex flex-wrap gap-1.5 mb-6">
-                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Netlify Functions</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Web App</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Local Guide</span>
-                    </div>
                 </div>
-                <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                    <a href="https://bethlehem-wing-tracker.netlify.app" target="_blank" rel="noopener noreferrer"
-                       class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                        Launch App ↗
-                    </a>
-                    <a href="https://github.com/TimboSliceDMG/bethlehem-wing-tracker" target="_blank" rel="noopener noreferrer"
-                       class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                        Code
-                    </a>
-                </div>
-            </article>
+            </div>
 
-            <!-- PROJECT 3: KAIZEN GARDEN HABIT TRACKER -->
-            <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="app">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-400/30 flex items-center justify-center text-2xl">
-                            🌿
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- V1 PROJECT 1: DRAGON TRAP -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v1" data-category="game">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl">
+                                🐉
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                                    V1
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                    Browser Game
+                                </span>
+                            </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                            Web App
-                        </span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Kaizen Garden</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                        A 1%-better-every-day habit &amp; task manager featuring an interactive Kyoto Zen Courtyard SVG diorama, a 7-stage evolving Bonsai, unlockable relics, a 10-min Spark timer, and 30-day heatmaps.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-6">
-                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Inline SVG</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">JavaScript</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">LocalStorage</span>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                    <a href="https://timboslicedmg.github.io/kaizen-garden/" target="_blank" rel="noopener noreferrer"
-                       class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                        Launch App ↗
-                    </a>
-                    <a href="https://github.com/TimboSliceDMG/kaizen-garden" target="_blank" rel="noopener noreferrer"
-                       class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                        Code
-                    </a>
-                </div>
-            </article>
-
-            <!-- PROJECT 4: LOW-POLY PROPS PACK (LIVE 3D PREVIEW) -->
-            <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="3d">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-sky-500/20 border border-violet-400/30 flex items-center justify-center text-2xl">
-                            🧊
+                        <h3 class="text-xl font-bold text-white mb-2">Dragon Trap</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            A 2D top-down dark-fantasy block-pushing game with 5 handcrafted chambers, live BFS territory tracking, elemental dragon attacks, power-ups, and 3-star ratings.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">HTML5 Canvas</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">JavaScript</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Web Audio</span>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
-                            3D Assets
-                        </span>
                     </div>
-
-                    <!-- Live Interactive 3D Preview Box -->
-                    <div class="relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-gradient-to-b from-slate-900 to-slate-950 mb-4">
-                        <model-viewer
-                            id="lowpoly-card-preview"
-                            class="card-viewer"
-                            auto-rotate
-                            rotation-per-second="30deg"
-                            camera-controls
-                            disable-zoom
-                            shadow-intensity="1"
-                            exposure="1.0"
-                            environment-image="neutral"
-                            alt="Interactive spinning preview of Low-Poly Props Pack">
-                        </model-viewer>
-                        <span id="lowpoly-preview-badge"
-                              class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-slate-300">
-                            Loading 3D...
-                        </span>
+                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                        <a href="https://timboslicedmg.github.io/dragon-trap/" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
+                            Play Live ↗
+                        </a>
+                        <a href="https://github.com/TimboSliceDMG/dragon-trap" target="_blank" rel="noopener noreferrer"
+                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                            Code
+                        </a>
                     </div>
+                </article>
 
-                    <h3 class="text-xl font-bold text-white mb-2">Low-Poly Props Pack</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                        An interactive browser showcase of my original Blender low-poly 3D props—orbit, zoom, and inspect each engine-ready glTF/GLB model live.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-6">
-                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Blender</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">glTF / GLB</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">model-viewer</span>
+                <!-- V1 PROJECT 2: BETHLEHEM WING TRACKER -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v1" data-category="app">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-rose-500/20 border border-orange-400/30 flex items-center justify-center text-2xl">
+                                🍗
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                                    V1
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                                    Web App
+                                </span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Bethlehem Wing Tracker</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            A local directory and tracker for finding, comparing, and keeping up with the best wing spots and specials around Bethlehem, PA.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Netlify Functions</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Web App</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Local Guide</span>
+                        </div>
                     </div>
-                </div>
-                <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                    <a href="https://timboslicedmg.github.io/low-poly-props-pack/" target="_blank" rel="noopener noreferrer"
-                       class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                        Open Full Viewer ↗
-                    </a>
-                    <a href="https://github.com/TimboSliceDMG/low-poly-props-pack" target="_blank" rel="noopener noreferrer"
-                       class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                        Code
-                    </a>
-                </div>
-            </article>
+                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                        <a href="https://bethlehem-wing-tracker.netlify.app" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
+                            Launch App ↗
+                        </a>
+                        <a href="https://github.com/TimboSliceDMG/bethlehem-wing-tracker" target="_blank" rel="noopener noreferrer"
+                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                            Code
+                        </a>
+                    </div>
+                </article>
 
-            <!-- ADD NEW PROJECT CARD HERE: Copy any <article> block above to add more projects -->
+                <!-- V1 PROJECT 3: KAIZEN GARDEN HABIT TRACKER (V1) -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v1" data-category="app">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-400/30 flex items-center justify-center text-2xl">
+                                🌿
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                                    V1
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                                    Web App
+                                </span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Kaizen Garden (V1)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            The original 1%-better-every-day habit &amp; task manager featuring an interactive Kyoto Zen Courtyard SVG diorama, a 7-stage evolving Bonsai, unlockable relics, a 10-min Spark timer, and 30-day heatmaps.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Inline SVG</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">JavaScript</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">LocalStorage</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                        <a href="https://timboslicedmg.github.io/kaizen-garden/" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
+                            Launch App ↗
+                        </a>
+                        <a href="https://github.com/TimboSliceDMG/kaizen-garden" target="_blank" rel="noopener noreferrer"
+                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                            Code
+                        </a>
+                    </div>
+                </article>
 
-        </div>
+                <!-- V1 PROJECT 4: LOW-POLY PROPS PACK (LIVE 3D PREVIEW) -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v1" data-category="3d">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-sky-500/20 border border-violet-400/30 flex items-center justify-center text-2xl">
+                                🧊
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                                    V1
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                                    3D Assets
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Live Interactive 3D Preview Box -->
+                        <div class="relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-gradient-to-b from-slate-900 to-slate-950 mb-4">
+                            <model-viewer
+                                id="lowpoly-card-preview"
+                                class="card-viewer"
+                                auto-rotate
+                                rotation-per-second="30deg"
+                                camera-controls
+                                disable-zoom
+                                shadow-intensity="1"
+                                exposure="1.0"
+                                environment-image="neutral"
+                                alt="Interactive spinning preview of Low-Poly Props Pack">
+                            </model-viewer>
+                            <span id="lowpoly-preview-badge"
+                                  class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-slate-300">
+                                Loading 3D...
+                            </span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-2">Low-Poly Props Pack</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            An interactive browser showcase of my original Blender low-poly 3D props—orbit, zoom, and inspect each engine-ready glTF/GLB model live.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Blender</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">glTF / GLB</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">model-viewer</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                        <a href="https://timboslicedmg.github.io/low-poly-props-pack/" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
+                            Open Full Viewer ↗
+                        </a>
+                        <a href="https://github.com/TimboSliceDMG/low-poly-props-pack" target="_blank" rel="noopener noreferrer"
+                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                            Code
+                        </a>
+                    </div>
+                </article>
+
+                <!-- ADD NEW V1 PROJECT CARD HERE if needed -->
+
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
     <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
         <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>© <span id="year"></span> TimboMakes</span>
+            <span>© <span id="year"></span> TimboMakes • Creative Technologist</span>
             <span>Built by TimboMakes • Hosted on GitHub Pages</span>
         </div>
     </footer>
@@ -280,9 +436,9 @@
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Category filter buttons
+        // Version & category filter buttons
         const filterBtns = document.querySelectorAll('.filter-btn');
-        const cards = document.querySelectorAll('.project-card');
+        const sections = document.querySelectorAll('.project-section');
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -290,13 +446,29 @@
                 btn.classList.add('active');
                 const filter = btn.dataset.filter;
 
-                cards.forEach(card => {
-                    const cat = card.dataset.category;
-                    if (filter === 'all' || cat === filter) {
-                        card.style.display = 'flex';
-                    } else {
-                        card.style.display = 'none';
-                    }
+                sections.forEach(section => {
+                    const cards = section.querySelectorAll('.project-card');
+                    let visibleCount = 0;
+
+                    cards.forEach(card => {
+                        const version = card.dataset.version || '';
+                        const categories = (card.dataset.category || '').split(/\s+/);
+                        const isPlaceholder = categories.includes('placeholder');
+
+                        let show = false;
+                        if (filter === 'all') {
+                            show = true;
+                        } else if (filter === 'v2' || filter === 'v1') {
+                            show = version === filter;
+                        } else {
+                            show = !isPlaceholder && categories.includes(filter);
+                        }
+
+                        card.style.display = show ? 'flex' : 'none';
+                        if (show) visibleCount++;
+                    });
+
+                    section.style.display = visibleCount > 0 ? 'block' : 'none';
                 });
             });
         });
