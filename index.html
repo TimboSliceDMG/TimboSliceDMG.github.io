@@ -202,6 +202,68 @@
                     </div>
                 </article>
 
+                <!-- V2 PROJECT 2: SIMPLE DONUT 3D (LIVE 3D PREVIEW) -->
+                <article class="project-card glass-card-v2 rounded-2xl p-6 flex flex-col justify-between" data-version="v2" data-category="3d">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500/25 to-amber-500/25 border border-pink-400/40 flex items-center justify-center text-2xl">
+                                🍩
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">
+                                    V2
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                                    3D Asset
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Live Interactive 3D Preview Box -->
+                        <div class="relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-gradient-to-b from-slate-900 to-slate-950 mb-4">
+                            <model-viewer
+                                id="donut-card-preview"
+                                class="card-viewer"
+                                src="./assets/SimpleDonut.glb"
+                                auto-rotate
+                                rotation-per-second="30deg"
+                                camera-controls
+                                disable-zoom
+                                camera-orbit="30deg 62deg auto"
+                                shadow-intensity="1"
+                                exposure="1.05"
+                                environment-image="neutral"
+                                alt="Interactive spinning preview of Simple Donut 3D asset">
+                            </model-viewer>
+                            <span id="donut-preview-badge"
+                                  class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-slate-300">
+                                Loading 3D...
+                            </span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-2">Simple Donut 3D</h3>
+                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
+                            A custom Blender 3D donut asset featuring sculpted strawberry glaze drips, baked fried-dough shading, and 175 sprinkles—exported as a web-ready glTF/GLB model you can orbit and inspect live.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">Blender</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">glTF / GLB</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">PBR Baked</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">model-viewer</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                        <a href="./donut.html" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
+                            Open Full Viewer ↗
+                        </a>
+                        <a href="https://github.com/TimboSliceDMG/TimboSliceDMG.github.io/blob/main/donut.html" target="_blank" rel="noopener noreferrer"
+                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                            Code
+                        </a>
+                    </div>
+                </article>
+
                 <!-- NEXT V2 BUILD PLACEHOLDER -->
                 <article class="project-card rounded-2xl p-6 flex flex-col justify-between border border-dashed border-slate-700/80 bg-slate-900/35" data-version="v2" data-category="placeholder">
                     <div>
@@ -503,6 +565,18 @@
         }
 
         loadLowPolyCardPreview();
+
+        // Status badge for V2 Simple Donut 3D card preview
+        const donutPreview = document.getElementById('donut-card-preview');
+        const donutBadge = document.getElementById('donut-preview-badge');
+        if (donutPreview && donutBadge) {
+            donutPreview.addEventListener('load', () => {
+                donutBadge.textContent = 'Drag to spin';
+            }, { once: true });
+            donutPreview.addEventListener('error', () => {
+                donutBadge.textContent = 'Preview unavailable';
+            }, { once: true });
+        }
     </script>
 </body>
 </html>

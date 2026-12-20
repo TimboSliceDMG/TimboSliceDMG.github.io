@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Donut 3D — TimboMakes</title>
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+    ></script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #090c14;
+        --panel: #111726;
+        --border: #2a3347;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #f5b841;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.85rem 1.25rem;
+        background: var(--panel);
+        border-bottom: 1px solid var(--border);
+      }
+      .left {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+      }
+      .back-link {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 0.4rem 0.7rem;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+      }
+      .back-link:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .title { font-size: 1rem; font-weight: 700; }
+      .subtitle { font-size: 0.8rem; color: var(--muted); }
+      .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+      button {
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.45rem 0.75rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+      main { position: relative; width: 100%; height: 100%; min-height: 80vh; }
+      model-viewer {
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at top, #1b2438, var(--bg));
+      }
+      .status {
+        position: absolute;
+        left: 1rem;
+        bottom: 1rem;
+        padding: 0.4rem 0.75rem;
+        border-radius: 6px;
+        background: rgba(9, 12, 20, 0.88);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="left">
+        <a class="back-link" href="./">← Portfolio</a>
+        <div>
+          <div class="title">🍩 Simple Donut 3D</div>
+          <div class="subtitle">Blender glTF/GLB Asset • Drag to orbit, scroll to zoom</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="autorotate-btn" type="button" aria-pressed="true">Auto-rotate</button>
+        <button id="reset-btn" type="button">Reset camera</button>
+      </div>
+    </header>
+    <main>
+      <model-viewer
+        id="viewer"
+        src="./assets/SimpleDonut.glb"
+        camera-controls
+        auto-rotate
+        rotation-per-second="25deg"
+        camera-orbit="30deg 62deg auto"
+        shadow-intensity="1"
+        exposure="1.05"
+        environment-image="neutral"
+        alt="Interactive 3D model of a glazed strawberry donut with sprinkles"
+      ></model-viewer>
+      <div class="status" id="status">Loading SimpleDonut.glb...</div>
+    </main>
+    <script>
+      const viewer = document.getElementById("viewer");
+      const autorotateBtn = document.getElementById("autorotate-btn");
+      const resetBtn = document.getElementById("reset-btn");
+      const statusEl = document.getElementById("status");
+
+      autorotateBtn.addEventListener("click", () => {
+        const enabled = !viewer.hasAttribute("auto-rotate");
+        viewer.toggleAttribute("auto-rotate", enabled);
+        autorotateBtn.setAttribute("aria-pressed", String(enabled));
+      });
+
+      resetBtn.addEventListener("click", () => {
+        viewer.cameraOrbit = "30deg 62deg auto";
+        viewer.fieldOfView = "auto";
+        viewer.jumpCameraToGoal();
+      });
+
+      viewer.addEventListener("load", () => {
+        statusEl.textContent = "Loaded: SimpleDonut.glb (Drag to orbit • Scroll to zoom)";
+      });
+
+      viewer.addEventListener("error", () => {
+        statusEl.textContent = "Could not load ./assets/SimpleDonut.glb";
+      });
+    </script>
+  </body>
+</html>
