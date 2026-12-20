@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TimboMakes — Project Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -35,6 +36,12 @@
             background: #f5b841;
             color: #0f172a;
             border-color: #f5b841;
+        }
+
+        model-viewer.card-viewer {
+            width: 100%;
+            height: 100%;
+            --poster-color: transparent;
         }
     </style>
 </head>
@@ -70,13 +77,13 @@
     <header class="max-w-5xl mx-auto px-5 pt-16 pb-12 w-full">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-4">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Vibe coding web apps, tools &amp; browser games
+            Vibe coding web apps, tools, 3D assets &amp; browser games
         </div>
         <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
             Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">TimboMakes</span>.
         </h1>
         <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Welcome to my project hub. I build interactive browser games, local web apps, and vibe-coded experiments—deployed directly from GitHub and built live along the way.
+            Welcome to my project hub. I build interactive browser games, local web apps, low-poly 3D assets, and vibe-coded experiments—deployed directly from GitHub and built live along the way.
         </p>
     </header>
 
@@ -85,7 +92,7 @@
         <!-- Section Header & Filter Tabs -->
         <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
             <h2 class="text-2xl font-bold text-white">Featured Projects</h2>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
                 <button class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="all">
                     All
                 </button>
@@ -94,6 +101,9 @@
                 </button>
                 <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="app">
                     Web Apps
+                </button>
+                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="3d">
+                    3D Assets
                 </button>
             </div>
         </div>
@@ -200,6 +210,60 @@
                 </div>
             </article>
 
+            <!-- PROJECT 4: LOW-POLY PROPS PACK (LIVE 3D PREVIEW) -->
+            <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="3d">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-sky-500/20 border border-violet-400/30 flex items-center justify-center text-2xl">
+                            🧊
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                            3D Assets
+                        </span>
+                    </div>
+
+                    <!-- Live Interactive 3D Preview Box -->
+                    <div class="relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-gradient-to-b from-slate-900 to-slate-950 mb-4">
+                        <model-viewer
+                            id="lowpoly-card-preview"
+                            class="card-viewer"
+                            auto-rotate
+                            rotation-per-second="30deg"
+                            camera-controls
+                            disable-zoom
+                            shadow-intensity="1"
+                            exposure="1.0"
+                            environment-image="neutral"
+                            alt="Interactive spinning preview of Low-Poly Props Pack">
+                        </model-viewer>
+                        <span id="lowpoly-preview-badge"
+                              class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-slate-300">
+                            Loading 3D...
+                        </span>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white mb-2">Low-Poly Props Pack</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        An interactive browser showcase of my original Blender low-poly 3D props—orbit, zoom, and inspect each engine-ready glTF/GLB model live.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 mb-6">
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Blender</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">glTF / GLB</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">model-viewer</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                    <a href="https://timboslicedmg.github.io/low-poly-props-pack/" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
+                        Open Full Viewer ↗
+                    </a>
+                    <a href="https://github.com/TimboSliceDMG/low-poly-props-pack" target="_blank" rel="noopener noreferrer"
+                       class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                        Code
+                    </a>
+                </div>
+            </article>
+
             <!-- ADD NEW PROJECT CARD HERE: Copy any <article> block above to add more projects -->
 
         </div>
@@ -236,6 +300,37 @@
                 });
             });
         });
+
+        // Auto-load the first model from your Low-Poly Props Pack repo into the card preview
+        // Tip: To pin a specific model instead, replace the fetch below with:
+        // previewViewer.src = `${LOWPOLY_BASE}/assets/your-favorite-model.glb`;
+        const LOWPOLY_BASE = 'https://timboslicedmg.github.io/low-poly-props-pack';
+        const previewViewer = document.getElementById('lowpoly-card-preview');
+        const previewBadge = document.getElementById('lowpoly-preview-badge');
+
+        async function loadLowPolyCardPreview() {
+            if (!previewViewer) return;
+            try {
+                const res = await fetch(`${LOWPOLY_BASE}/models.json`, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const models = await res.json();
+                const first = Array.isArray(models) ? models[0] : null;
+                const file = typeof first === 'string' ? first : first?.file;
+                if (!file) throw new Error('No models listed');
+
+                previewViewer.src = `${LOWPOLY_BASE}/assets/${encodeURIComponent(file)}`;
+                previewViewer.addEventListener('load', () => {
+                    if (previewBadge) previewBadge.textContent = 'Drag to spin';
+                }, { once: true });
+                previewViewer.addEventListener('error', () => {
+                    if (previewBadge) previewBadge.textContent = 'Preview unavailable';
+                }, { once: true });
+            } catch {
+                if (previewBadge) previewBadge.textContent = 'Open 3D viewer ↗';
+            }
+        }
+
+        loadLowPolyCardPreview();
     </script>
 </body>
 </html>
