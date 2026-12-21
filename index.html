@@ -60,6 +60,20 @@
             height: 100%;
             --poster-color: transparent;
         }
+
+        .ost-eq-bar {
+            transition: height 0.14s ease-out;
+        }
+
+        .ost-track-btn.active {
+            background: rgba(139, 92, 246, 0.22);
+            border-color: rgba(167, 139, 250, 0.55);
+            color: #f5f3ff;
+        }
+
+        input[type="range"].ost-volume {
+            accent-color: #a78bfa;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -140,6 +154,9 @@
                 </button>
                 <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="game">
                     Games
+                </button>
+                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="audio">
+                    Audio / OST
                 </button>
             </div>
         </div>
@@ -521,6 +538,137 @@
                     </div>
                 </article>
 
+                <!-- V1 PROJECT 5: DRAGON TRAP LOFI SYNTHWAVE SOUNDTRACK (MP3 PLAYER) -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between md:col-span-2" data-version="v1" data-category="audio game">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/25 via-fuchsia-500/20 to-amber-500/25 border border-violet-400/40 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(139,92,246,0.25)]">
+                                    🎧
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white leading-tight">Dragon Trap — Lofi Synthwave OST</h3>
+                                    <p class="text-slate-400 text-xs mt-0.5">Original 7-track procedural Web Audio soundtrack composed for Dragon Trap</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                                    V1
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/35">
+                                    Game OST Player
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- MP3 Player Deck + Track List -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-5">
+                            <!-- Left: MP3 Player Deck -->
+                            <div class="lg:col-span-6 rounded-xl bg-gradient-to-b from-[#0d1222] to-[#080b14] border border-violet-500/30 p-4 flex flex-col justify-between shadow-inner">
+                                <!-- LCD Display -->
+                                <div class="rounded-lg bg-[#050811] border border-slate-800/90 p-3 mb-3">
+                                    <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-violet-300/80 mb-1">
+                                        <span id="ost-track-index">TRACK 01 / 07</span>
+                                        <span id="ost-status-badge" class="px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400">READY</span>
+                                    </div>
+                                    <div id="ost-now-title" class="text-base font-bold text-white truncate">Neon Citadel</div>
+                                    <div class="flex items-center justify-between text-xs text-slate-400 mt-0.5">
+                                        <span id="ost-now-subtitle" class="truncate">Title Theme</span>
+                                        <span id="ost-now-bpm" class="font-mono text-[11px] text-amber-300/90 shrink-0 ml-2">84 BPM</span>
+                                    </div>
+
+                                    <!-- Live Equalizer Bars -->
+                                    <div id="ost-visualizer" class="flex items-end justify-between gap-1 h-10 mt-3 px-1">
+                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 18%"></span>
+                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 28%"></span>
+                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 20%"></span>
+                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 36%"></span>
+                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 24%"></span>
+                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 44%"></span>
+                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 30%"></span>
+                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 22%"></span>
+                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 38%"></span>
+                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 26%"></span>
+                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 32%"></span>
+                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 18%"></span>
+                                    </div>
+
+                                    <!-- Loop Progress Bar -->
+                                    <div class="mt-2.5">
+                                        <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                            <div id="ost-progress-fill" class="h-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-amber-300 transition-all duration-150" style="width: 0%"></div>
+                                        </div>
+                                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-500 mt-1">
+                                            <span id="ost-elapsed">0:00</span>
+                                            <span id="ost-bar-readout">BAR 1 / 4 · LOOP</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Transport Controls -->
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-1.5">
+                                        <button id="ost-prev-btn" type="button" title="Previous Track"
+                                                class="w-9 h-9 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center text-sm transition-colors cursor-pointer">
+                                            ⏮
+                                        </button>
+                                        <button id="ost-play-btn" type="button" title="Play / Pause"
+                                                class="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-400 via-fuchsia-500 to-amber-400 hover:brightness-110 text-slate-950 font-extrabold flex items-center justify-center text-base shadow-[0_0_18px_rgba(167,139,250,0.4)] transition-all cursor-pointer">
+                                            ▶
+                                        </button>
+                                        <button id="ost-next-btn" type="button" title="Next Track"
+                                                class="w-9 h-9 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center text-sm transition-colors cursor-pointer">
+                                            ⏭
+                                        </button>
+                                        <button id="ost-loop-btn" type="button" title="Toggle Loop Track vs Auto-Advance"
+                                                class="px-2.5 h-9 rounded-lg bg-violet-500/20 border border-violet-400/50 text-violet-200 text-[11px] font-semibold transition-colors cursor-pointer">
+                                            🔁 Loop
+                                        </button>
+                                    </div>
+
+                                    <!-- Volume -->
+                                    <div class="flex items-center gap-1.5">
+                                        <button id="ost-mute-btn" type="button" title="Mute / Unmute"
+                                                class="text-sm text-slate-300 hover:text-amber-300 transition-colors cursor-pointer">
+                                            🔊
+                                        </button>
+                                        <input id="ost-volume" type="range" min="0" max="100" value="78"
+                                               aria-label="Soundtrack volume"
+                                               class="ost-volume w-16 sm:w-20 h-1.5 cursor-pointer" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Clickable 7-Track Playlist -->
+                            <div class="lg:col-span-6 rounded-xl bg-[#090d18]/90 border border-slate-800/90 p-2.5 flex flex-col">
+                                <div class="flex items-center justify-between px-2 pb-2 mb-1.5 border-b border-slate-800/80">
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Tracklist</span>
+                                    <span class="text-[10px] font-mono text-violet-300/80">7 SYNTHWAVE TRACKS</span>
+                                </div>
+                                <div id="ost-tracklist" class="flex flex-col gap-1 max-h-56 overflow-y-auto pr-0.5"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-violet-200 text-[11px] font-medium">Web Audio API</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Procedural Synth</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Lofi Synthwave</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Zero External MP3s</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                        <a href="https://timboslicedmg.github.io/dragon-trap-v2/" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
+                            Play Dragon Trap V2 ↗
+                        </a>
+                        <a href="https://github.com/TimboSliceDMG/dragon-trap-v2/blob/main/src/hooks/useSoundEngine.ts" target="_blank" rel="noopener noreferrer"
+                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                            Synth Code
+                        </a>
+                    </div>
+                </article>
+
                 <!-- ADD NEW V1 PROJECT CARD HERE if needed -->
 
             </div>
@@ -617,6 +765,561 @@
                 donutBadge.textContent = 'Preview unavailable';
             }, { once: true });
         }
+
+        // ==================== DRAGON TRAP LOFI SYNTHWAVE OST MP3 PLAYER ====================
+        (() => {
+            const OST_TRACKS = [
+                {
+                    key: 'title',
+                    title: 'Neon Citadel',
+                    subtitle: 'Title Theme · D Minor',
+                    bpm: 84,
+                    stepMs: 178,
+                    padType: 'sawtooth',
+                    bassType: 'triangle',
+                    leadType: 'triangle',
+                    padCutoff: 880,
+                    bassCutoff: 340,
+                    leadCutoff: 1550,
+                    swing: 0.02,
+                    bass: [73.42, null, 73.42, null, null, 87.31, null, null, 65.41, null, 65.41, null, 58.27, null, 65.41, null],
+                    lead: [293.66, null, 349.23, null, 440.0, null, 523.25, null, 440.0, null, 392.0, null, 349.23, null, 329.63, null],
+                    chords: [
+                        [146.83, 174.61, 220.0, 261.63],
+                        [116.54, 146.83, 174.61, 220.0],
+                        [130.81, 164.81, 196.0, 246.94],
+                        [110.0, 130.81, 164.81, 196.0],
+                    ],
+                    kickSteps: [0, 6, 8, 14],
+                    snareSteps: [4, 12],
+                    hatSteps: [0, 2, 4, 6, 8, 10, 12, 14],
+                },
+                {
+                    key: 'level_0',
+                    title: 'Rainy Courtyard',
+                    subtitle: 'Chamber 1 · Lofi · F Minor',
+                    bpm: 80,
+                    stepMs: 187,
+                    padType: 'triangle',
+                    bassType: 'sine',
+                    leadType: 'sine',
+                    padCutoff: 760,
+                    bassCutoff: 240,
+                    leadCutoff: 1150,
+                    swing: 0.026,
+                    bass: [43.65, null, null, null, null, null, 43.65, null, 51.91, null, null, null, null, 58.27, null, null],
+                    lead: [null, null, 349.23, null, null, 415.3, null, 466.16, null, null, 523.25, null, 466.16, null, null, 349.23],
+                    chords: [
+                        [174.61, 207.65, 261.63, 311.13],
+                        [138.59, 174.61, 207.65, 261.63],
+                        [116.54, 138.59, 174.61, 207.65],
+                        [130.81, 164.81, 196.0, 233.08],
+                    ],
+                    kickSteps: [0, 7, 10],
+                    snareSteps: [4, 12],
+                    hatSteps: [0, 2, 4, 6, 8, 10, 12, 14],
+                },
+                {
+                    key: 'level_1',
+                    title: 'Obsidian Midnight',
+                    subtitle: 'Chamber 2 · Dark Synth · C Minor',
+                    bpm: 92,
+                    stepMs: 163,
+                    padType: 'sawtooth',
+                    bassType: 'sawtooth',
+                    leadType: 'triangle',
+                    padCutoff: 640,
+                    bassCutoff: 420,
+                    leadCutoff: 1300,
+                    swing: 0.015,
+                    bass: [65.41, null, 65.41, 77.78, null, 65.41, null, null, 51.91, null, 51.91, 58.27, null, 65.41, null, 58.27],
+                    lead: [261.63, null, 311.13, null, 392.0, null, 349.23, null, 311.13, null, 293.66, null, 261.63, null, 233.08, null],
+                    chords: [
+                        [130.81, 155.56, 196.0, 233.08],
+                        [103.83, 130.81, 155.56, 196.0],
+                        [116.54, 146.83, 174.61, 207.65],
+                        [98.0, 123.47, 146.83, 174.61],
+                    ],
+                    kickSteps: [0, 3, 8, 10],
+                    snareSteps: [4, 12],
+                    hatSteps: [0, 2, 4, 6, 8, 10, 12, 14, 15],
+                },
+                {
+                    key: 'level_2',
+                    title: 'Twin Mirage',
+                    subtitle: 'Chamber 3 · Groove · G Minor',
+                    bpm: 98,
+                    stepMs: 153,
+                    padType: 'sawtooth',
+                    bassType: 'triangle',
+                    leadType: 'square',
+                    padCutoff: 950,
+                    bassCutoff: 500,
+                    leadCutoff: 1650,
+                    swing: 0.012,
+                    bass: [49.0, 98.0, null, 49.0, null, 58.27, 98.0, null, 65.41, null, 65.41, null, 73.42, null, 58.27, null],
+                    lead: [392.0, null, 466.16, 523.25, null, 466.16, 392.0, null, 349.23, null, 392.0, 466.16, null, 349.23, 293.66, null],
+                    chords: [
+                        [196.0, 233.08, 293.66, 349.23],
+                        [155.56, 196.0, 233.08, 293.66],
+                        [130.81, 155.56, 196.0, 233.08],
+                        [146.83, 185.0, 220.0, 261.63],
+                    ],
+                    kickSteps: [0, 4, 8, 11, 14],
+                    snareSteps: [4, 12],
+                    hatSteps: [2, 4, 6, 10, 12, 14],
+                },
+                {
+                    key: 'level_3',
+                    title: 'Crystalline Frost',
+                    subtitle: 'Chamber 4 · Glassy · E Minor',
+                    bpm: 88,
+                    stepMs: 170,
+                    padType: 'triangle',
+                    bassType: 'sine',
+                    leadType: 'sine',
+                    padCutoff: 1200,
+                    bassCutoff: 300,
+                    leadCutoff: 2100,
+                    swing: 0.018,
+                    bass: [82.41, null, null, 82.41, null, null, 65.41, null, 73.42, null, null, 73.42, null, 61.74, null, null],
+                    lead: [659.25, null, 587.33, null, 493.88, null, 392.0, null, 440.0, null, 493.88, null, 587.33, null, 659.25, null],
+                    chords: [
+                        [164.81, 196.0, 246.94, 293.66],
+                        [130.81, 164.81, 196.0, 246.94],
+                        [146.83, 185.0, 220.0, 293.66],
+                        [123.47, 146.83, 185.0, 220.0],
+                    ],
+                    kickSteps: [0, 6, 8],
+                    snareSteps: [4, 12],
+                    hatSteps: [0, 2, 4, 6, 8, 10, 12, 14],
+                },
+                {
+                    key: 'level_4',
+                    title: 'Citadel Outrun',
+                    subtitle: 'Chamber 5 · Boss · A Minor',
+                    bpm: 112,
+                    stepMs: 134,
+                    padType: 'sawtooth',
+                    bassType: 'sawtooth',
+                    leadType: 'square',
+                    padCutoff: 1500,
+                    bassCutoff: 780,
+                    leadCutoff: 2300,
+                    swing: 0,
+                    bass: [55.0, 110.0, 55.0, 110.0, 43.65, 87.31, 43.65, 87.31, 65.41, 130.81, 65.41, 130.81, 49.0, 98.0, 49.0, 98.0],
+                    lead: [440.0, null, 523.25, null, 659.25, 587.33, 523.25, null, 587.33, null, 659.25, null, 783.99, 659.25, 523.25, 493.88],
+                    chords: [
+                        [220.0, 261.63, 329.63],
+                        [174.61, 220.0, 261.63],
+                        [130.81, 164.81, 196.0],
+                        [196.0, 246.94, 293.66],
+                    ],
+                    kickSteps: [0, 4, 8, 12],
+                    snareSteps: [4, 12],
+                    hatSteps: [2, 6, 10, 14, 15],
+                },
+                {
+                    key: 'level_5',
+                    title: 'Astral Courtyard',
+                    subtitle: 'Secret Chamber · F# Minor',
+                    bpm: 106,
+                    isSecret: true,
+                    stepMs: 141,
+                    padType: 'triangle',
+                    bassType: 'sawtooth',
+                    leadType: 'triangle',
+                    padCutoff: 1450,
+                    bassCutoff: 620,
+                    leadCutoff: 2400,
+                    swing: 0.01,
+                    bass: [92.5, null, 92.5, 110.0, null, 92.5, 123.47, null, 73.42, null, 73.42, 82.41, null, 82.41, 92.5, null],
+                    lead: [369.99, null, 440.0, 554.37, null, 493.88, 440.0, null, 554.37, null, 659.25, 587.33, null, 493.88, 440.0, null],
+                    chords: [
+                        [185.0, 220.0, 277.18, 329.63],
+                        [146.83, 185.0, 220.0, 277.18],
+                        [164.81, 207.65, 246.94, 329.63],
+                        [138.59, 164.81, 207.65, 246.94],
+                    ],
+                    kickSteps: [0, 4, 7, 10, 12],
+                    snareSteps: [4, 12],
+                    hatSteps: [0, 2, 4, 6, 8, 10, 12, 14, 15],
+                },
+            ];
+
+            const elTracklist = document.getElementById('ost-tracklist');
+            const elIndex = document.getElementById('ost-track-index');
+            const elStatus = document.getElementById('ost-status-badge');
+            const elTitle = document.getElementById('ost-now-title');
+            const elSub = document.getElementById('ost-now-subtitle');
+            const elBpm = document.getElementById('ost-now-bpm');
+            const elProgress = document.getElementById('ost-progress-fill');
+            const elElapsed = document.getElementById('ost-elapsed');
+            const elBarReadout = document.getElementById('ost-bar-readout');
+            const elPlayBtn = document.getElementById('ost-play-btn');
+            const elPrevBtn = document.getElementById('ost-prev-btn');
+            const elNextBtn = document.getElementById('ost-next-btn');
+            const elLoopBtn = document.getElementById('ost-loop-btn');
+            const elMuteBtn = document.getElementById('ost-mute-btn');
+            const elVolume = document.getElementById('ost-volume');
+            const eqBars = Array.from(document.querySelectorAll('#ost-visualizer .ost-eq-bar'));
+
+            if (!elTracklist || !elPlayBtn) return;
+
+            let ctx = null;
+            let masterGain = null;
+            let noiseBuffer = null;
+            let currentIdx = 0;
+            let isPlaying = false;
+            let isMuted = false;
+            let volume = 0.78;
+            let loopSingle = true;
+            let timerId = null;
+            let stepIdx = 0;
+            let elapsedSec = 0;
+            let elapsedTimerId = null;
+
+            function ensureAudio() {
+                if (!ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return false;
+                    ctx = new AudioCtx();
+                    masterGain = ctx.createGain();
+                    masterGain.gain.value = isMuted ? 0 : volume;
+                    masterGain.connect(ctx.destination);
+
+                    const len = ctx.sampleRate;
+                    noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+                    const data = noiseBuffer.getChannelData(0);
+                    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+                }
+                if (ctx.state === 'suspended') {
+                    ctx.resume();
+                }
+                return true;
+            }
+
+            function playPadChordNote(freq, startTime, duration, type, cutoff, detuneCents, vol) {
+                if (!ctx || !masterGain) return;
+                const osc = ctx.createOscillator();
+                const filter = ctx.createBiquadFilter();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+                osc.detune.setValueAtTime(detuneCents, startTime);
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(cutoff * 0.75, startTime);
+                filter.frequency.linearRampToValueAtTime(cutoff, startTime + duration * 0.35);
+                filter.frequency.exponentialRampToValueAtTime(Math.max(260, cutoff * 0.45), startTime + duration);
+                gain.gain.setValueAtTime(0.0001, startTime);
+                gain.gain.linearRampToValueAtTime(vol, startTime + 0.06);
+                gain.gain.exponentialRampToValueAtTime(0.0006, startTime + duration);
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+                osc.start(startTime);
+                osc.stop(startTime + duration + 0.04);
+            }
+
+            function playFilteredSynth(freq, startTime, duration, type, cutoff, vol) {
+                if (!ctx || !masterGain) return;
+                const osc = ctx.createOscillator();
+                const filter = ctx.createBiquadFilter();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+                osc.detune.setValueAtTime((Math.random() - 0.5) * 6, startTime);
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(cutoff, startTime);
+                filter.frequency.exponentialRampToValueAtTime(Math.max(180, cutoff * 0.42), startTime + duration);
+                gain.gain.setValueAtTime(0.001, startTime);
+                gain.gain.linearRampToValueAtTime(vol, startTime + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+                osc.start(startTime);
+                osc.stop(startTime + duration + 0.02);
+            }
+
+            function playKick(startTime, vol, startHz) {
+                if (!ctx || !masterGain) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(startHz, startTime);
+                osc.frequency.exponentialRampToValueAtTime(38, startTime + 0.12);
+                gain.gain.setValueAtTime(vol, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.18);
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(startTime);
+                osc.stop(startTime + 0.2);
+            }
+
+            function playSnare(startTime, vol, duration) {
+                if (!ctx || !masterGain || !noiseBuffer) return;
+                const src = ctx.createBufferSource();
+                src.buffer = noiseBuffer;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1450, startTime);
+                filter.Q.value = 0.78;
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(vol, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                src.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+                src.start(startTime);
+                src.stop(startTime + duration + 0.02);
+            }
+
+            function playHiHat(startTime, vol) {
+                if (!ctx || !masterGain || !noiseBuffer) return;
+                const src = ctx.createBufferSource();
+                src.buffer = noiseBuffer;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'highpass';
+                filter.frequency.setValueAtTime(6400, startTime);
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(vol, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.0008, startTime + 0.045);
+                src.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+                src.start(startTime);
+                src.stop(startTime + 0.05);
+            }
+
+            function formatClock(sec) {
+                const m = Math.floor(sec / 60);
+                const s = sec % 60;
+                return `${m}:${String(s).padStart(2, '0')}`;
+            }
+
+            function animateVisualizer(hasKick, hasSnare, hasLead) {
+                eqBars.forEach((bar, i) => {
+                    const base = 18 + Math.random() * 28;
+                    const kickBoost = hasKick && i < 4 ? 38 : 0;
+                    const snareBoost = hasSnare && i >= 4 && i < 8 ? 34 : 0;
+                    const leadBoost = hasLead && i >= 7 ? 32 : 0;
+                    const pct = Math.min(100, Math.round(base + kickBoost + snareBoost + leadBoost));
+                    bar.style.height = `${pct}%`;
+                });
+            }
+
+            function resetVisualizer() {
+                const idle = [18, 28, 20, 36, 24, 44, 30, 22, 38, 26, 32, 18];
+                eqBars.forEach((bar, i) => {
+                    bar.style.height = `${idle[i % idle.length]}%`;
+                });
+            }
+
+            function tick() {
+                if (!isPlaying || !ctx || ctx.state !== 'running') return;
+                const pattern = OST_TRACKS[currentIdx];
+                const step = stepIdx % 16;
+                const bar = Math.floor(stepIdx / 16) % pattern.chords.length;
+                const now = ctx.currentTime;
+
+                if (step === 0) {
+                    const chord = pattern.chords[bar];
+                    const dur = (pattern.stepMs * 15) / 1000;
+                    chord.forEach((freq, idx) => {
+                        playPadChordNote(freq, now + idx * 0.016, dur, pattern.padType, pattern.padCutoff, idx % 2 === 0 ? -6 : 6, 0.024);
+                    });
+                }
+
+                const bassFreq = pattern.bass[step];
+                if (bassFreq) {
+                    playFilteredSynth(
+                        bassFreq,
+                        now,
+                        (pattern.stepMs * (pattern.swing === 0 ? 0.95 : 1.9)) / 1000,
+                        pattern.bassType,
+                        pattern.bassCutoff,
+                        0.085
+                    );
+                }
+
+                let hasLead = false;
+                if (bar !== 0 || step >= 8) {
+                    const leadFreq = pattern.lead[step];
+                    if (leadFreq) {
+                        hasLead = true;
+                        const swing = step % 2 === 1 ? pattern.swing : 0;
+                        playFilteredSynth(
+                            leadFreq,
+                            now + swing,
+                            (pattern.stepMs * 2.0) / 1000,
+                            pattern.leadType,
+                            pattern.leadCutoff,
+                            pattern.leadType === 'square' ? 0.028 : 0.04
+                        );
+                    }
+                }
+
+                const hasKick = pattern.kickSteps.includes(step);
+                const hasSnare = pattern.snareSteps.includes(step);
+                if (hasKick) playKick(now, pattern.swing === 0 ? 0.19 : 0.14, pattern.swing === 0 ? 145 : 112);
+                if (hasSnare) playSnare(now, pattern.swing === 0 ? 0.1 : 0.065, pattern.swing === 0 ? 0.22 : 0.12);
+                if (pattern.hatSteps.includes(step)) {
+                    const swingOffset = step % 2 === 1 ? pattern.swing : 0;
+                    playHiHat(now + swingOffset, step % 4 === 2 ? 0.024 : 0.015);
+                }
+
+                const cycleSteps = pattern.chords.length * 16;
+                const pct = ((stepIdx % cycleSteps) + 1) / cycleSteps * 100;
+                elProgress.style.width = `${pct.toFixed(1)}%`;
+                elBarReadout.textContent = `BAR ${bar + 1} / ${pattern.chords.length} · ${loopSingle ? 'LOOP' : 'ALBUM'}`;
+                animateVisualizer(hasKick, hasSnare, hasLead);
+
+                stepIdx++;
+
+                // In Album mode, auto-advance to the next track after 2 full 4-bar loops (128 steps)
+                if (!loopSingle && stepIdx >= cycleSteps * 2) {
+                    selectTrack((currentIdx + 1) % OST_TRACKS.length, true);
+                }
+            }
+
+            function stopTimers() {
+                if (timerId !== null) {
+                    clearInterval(timerId);
+                    timerId = null;
+                }
+                if (elapsedTimerId !== null) {
+                    clearInterval(elapsedTimerId);
+                    elapsedTimerId = null;
+                }
+            }
+
+            function startPlayback() {
+                if (!ensureAudio()) return;
+                stopTimers();
+                isPlaying = true;
+                const pattern = OST_TRACKS[currentIdx];
+                tick();
+                timerId = setInterval(tick, pattern.stepMs);
+                elapsedTimerId = setInterval(() => {
+                    elapsedSec++;
+                    elElapsed.textContent = formatClock(elapsedSec);
+                }, 1000);
+                updateUI();
+            }
+
+            function pausePlayback() {
+                isPlaying = false;
+                stopTimers();
+                resetVisualizer();
+                updateUI();
+            }
+
+            function selectTrack(idx, autoPlay) {
+                currentIdx = (idx + OST_TRACKS.length) % OST_TRACKS.length;
+                stepIdx = 0;
+                elapsedSec = 0;
+                elElapsed.textContent = '0:00';
+                elProgress.style.width = '0%';
+                if (autoPlay || isPlaying) {
+                    startPlayback();
+                } else {
+                    updateUI();
+                }
+            }
+
+            function updateUI() {
+                const track = OST_TRACKS[currentIdx];
+                elIndex.textContent = `TRACK ${String(currentIdx + 1).padStart(2, '0')} / ${String(OST_TRACKS.length).padStart(2, '0')}`;
+                elTitle.textContent = track.title;
+                elSub.textContent = track.subtitle;
+                elBpm.textContent = `${track.bpm} BPM`;
+                elPlayBtn.textContent = isPlaying ? '⏸' : '▶';
+                elStatus.textContent = isPlaying ? 'PLAYING' : 'PAUSED';
+                elStatus.className = isPlaying
+                    ? 'px-1.5 py-0.5 rounded bg-violet-500/25 text-violet-200 border border-violet-400/40'
+                    : 'px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400';
+
+                elLoopBtn.textContent = loopSingle ? '🔁 Loop' : '⏭ Album';
+                elLoopBtn.className = loopSingle
+                    ? 'px-2.5 h-9 rounded-lg bg-violet-500/20 border border-violet-400/50 text-violet-200 text-[11px] font-semibold transition-colors cursor-pointer'
+                    : 'px-2.5 h-9 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-200 text-[11px] font-semibold transition-colors cursor-pointer';
+
+                elMuteBtn.textContent = isMuted || volume === 0 ? '🔇' : '🔊';
+
+                const buttons = elTracklist.querySelectorAll('.ost-track-btn');
+                buttons.forEach((btn, i) => {
+                    const active = i === currentIdx;
+                    btn.classList.toggle('active', active);
+                    const icon = btn.querySelector('.ost-row-icon');
+                    if (icon) {
+                        icon.textContent = active && isPlaying ? '❚❚' : '▶';
+                        icon.className = active
+                            ? 'ost-row-icon text-xs text-violet-300 font-bold shrink-0'
+                            : 'ost-row-icon text-[11px] text-slate-500 shrink-0';
+                    }
+                });
+            }
+
+            function renderTracklist() {
+                elTracklist.innerHTML = '';
+                OST_TRACKS.forEach((track, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'ost-track-btn w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-transparent hover:bg-slate-800/75 text-left transition-colors cursor-pointer';
+                    btn.innerHTML = `
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="font-mono text-[10px] text-slate-500 w-4 shrink-0">${String(idx + 1).padStart(2, '0')}</span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-xs font-semibold text-slate-100 truncate">${track.title}</span>
+                                    ${track.isSecret ? '<span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-400/15 border border-amber-400/40 text-amber-300 font-bold uppercase shrink-0">Secret</span>' : ''}
+                                </div>
+                                <div class="text-[10px] text-slate-400 truncate">${track.subtitle} · ${track.bpm} BPM</div>
+                            </div>
+                        </div>
+                        <span class="ost-row-icon text-[11px] text-slate-500 shrink-0">▶</span>
+                    `;
+                    btn.addEventListener('click', () => {
+                        if (idx === currentIdx && isPlaying) {
+                            pausePlayback();
+                        } else {
+                            selectTrack(idx, true);
+                        }
+                    });
+                    elTracklist.appendChild(btn);
+                });
+            }
+
+            elPlayBtn.addEventListener('click', () => {
+                if (isPlaying) pausePlayback();
+                else startPlayback();
+            });
+            elPrevBtn.addEventListener('click', () => selectTrack(currentIdx - 1, true));
+            elNextBtn.addEventListener('click', () => selectTrack(currentIdx + 1, true));
+            elLoopBtn.addEventListener('click', () => {
+                loopSingle = !loopSingle;
+                updateUI();
+            });
+            elMuteBtn.addEventListener('click', () => {
+                isMuted = !isMuted;
+                if (masterGain && ctx) {
+                    masterGain.gain.setTargetAtTime(isMuted ? 0 : volume, ctx.currentTime, 0.02);
+                }
+                updateUI();
+            });
+            elVolume.addEventListener('input', (e) => {
+                volume = Number(e.target.value) / 100;
+                if (volume > 0 && isMuted) isMuted = false;
+                if (masterGain && ctx) {
+                    masterGain.gain.setTargetAtTime(isMuted ? 0 : volume, ctx.currentTime, 0.02);
+                }
+                updateUI();
+            });
+
+            renderTracklist();
+            updateUI();
+        })();
     </script>
 </body>
 </html>
