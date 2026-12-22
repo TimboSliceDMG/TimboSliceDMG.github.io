@@ -107,7 +107,7 @@
         </p>
 
         <!-- Current Stack Strip -->
-        <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2 text-xs mb-2.5">
             <span class="text-slate-500 font-semibold uppercase tracking-wider mr-1">V3 Stack:</span>
             <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">React + TypeScript</span>
             <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Vite</span>
@@ -117,6 +117,13 @@
             <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">GSAP</span>
             <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Web Audio API</span>
             <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Blender</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-slate-500 font-semibold uppercase tracking-wider mr-1">Backend &amp; Media Pipeline:</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-emerald-200 font-medium">Supabase</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-sky-200 font-medium">Netlify Functions</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-purple-200 font-medium">OBS Studio</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-amber-200 font-medium">Canva Media Kit</span>
         </div>
     </header>
 
@@ -261,7 +268,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                 <!-- V2 PROJECT 1: KAIZEN GARDEN V2 -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v2" data-category="app 3d">
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-version="v2" data-category="app 3d">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-500/25 border border-amber-400/40 flex items-center justify-center text-2xl">
@@ -276,6 +283,20 @@
                                 </span>
                             </div>
                         </div>
+
+                        <!-- Visual Hero Preview -->
+                        <a href="https://kaizen-garden-v2.netlify.app/" target="_blank" rel="noopener noreferrer"
+                           class="block relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4">
+                            <img
+                                src="./assets/kaizen-garden-hero.png"
+                                alt="Kaizen Garden V2 3D Kyoto Zen Courtyard preview"
+                                loading="lazy"
+                                class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105" />
+                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-amber-200">
+                                3D Courtyard Preview
+                            </span>
+                        </a>
+
                         <h3 class="text-xl font-bold text-white mb-2">Kaizen Garden V2</h3>
                         <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
                             An interactive 3D Kyoto Zen courtyard and mindful habit tracker featuring a 7-stage evolving procedural Bonsai, dynamic raked sand textures, 8 unlockable 3D relics, GSAP camera choreography, and a procedural Web Audio sound engine.
