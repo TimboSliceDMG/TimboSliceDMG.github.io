@@ -24,29 +24,16 @@
         }
 
         .glass-card {
-            background: rgba(17, 23, 38, 0.82);
-            border: 1px solid rgba(71, 85, 105, 0.35);
+            background: linear-gradient(160deg, rgba(20, 28, 48, 0.90), rgba(15, 21, 36, 0.85));
+            border: 1px solid rgba(100, 116, 139, 0.35);
             backdrop-filter: blur(10px);
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .glass-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(245, 184, 65, 0.55);
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
-        }
-
-        .glass-card-v2 {
-            background: linear-gradient(160deg, rgba(20, 28, 48, 0.92), rgba(15, 21, 36, 0.86));
-            border: 1px solid rgba(245, 184, 65, 0.32);
-            backdrop-filter: blur(10px);
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .glass-card-v2:hover {
-            transform: translateY(-4px);
-            border-color: rgba(245, 184, 65, 0.72);
-            box-shadow: 0 22px 45px -15px rgba(245, 184, 65, 0.16);
+            border-color: rgba(245, 184, 65, 0.65);
+            box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.72);
         }
 
         .filter-btn.active {
@@ -91,6 +78,7 @@
             </a>
 
             <div class="flex items-center gap-4 text-sm font-medium">
+                <a href="#v3-projects" class="text-slate-300 hover:text-amber-300 transition-colors">V3</a>
                 <a href="#v2-projects" class="text-slate-300 hover:text-amber-300 transition-colors">V2</a>
                 <a href="#v1-projects" class="text-slate-300 hover:text-amber-300 transition-colors">V1</a>
                 <!-- Uncomment these once your channels are live:
@@ -120,11 +108,12 @@
 
         <!-- Current Stack Strip -->
         <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="text-slate-500 font-semibold uppercase tracking-wider mr-1">V2 Stack:</span>
+            <span class="text-slate-500 font-semibold uppercase tracking-wider mr-1">V3 Stack:</span>
             <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">React + TypeScript</span>
             <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Vite</span>
             <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Tailwind CSS</span>
             <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Three.js / R3F</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Post-Processing</span>
             <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">GSAP</span>
             <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Web Audio API</span>
             <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Blender</span>
@@ -138,6 +127,9 @@
             <div class="flex flex-wrap items-center gap-2">
                 <button class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="all">
                     All Projects
+                </button>
+                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="v3">
+                    V3 Only
                 </button>
                 <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="v2">
                     V2 Only
@@ -161,18 +153,107 @@
             </div>
         </div>
 
-        <!-- ==================== V2 PROJECTS (CURRENT STACK) ==================== -->
-        <section id="v2-projects" class="project-section mb-16 scroll-mt-24">
+        <!-- ==================== V3 PROJECTS (CURRENT STACK) ==================== -->
+        <section id="v3-projects" class="project-section mb-16 scroll-mt-24">
             <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
                 <div>
                     <div class="flex items-center gap-2.5 mb-1.5">
                         <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950">
-                            V2
+                            V3
                         </span>
                         <h2 class="text-2xl font-bold text-white">Current Stack Builds</h2>
                     </div>
                     <p class="text-slate-400 text-sm">
-                        Modular, production-grade interactive 3D and web projects built with React, TypeScript, Vite, Tailwind CSS, React Three Fiber, GSAP &amp; Web Audio.
+                        Next-generation interactive 3D games and web experiences built with React, TypeScript, Vite, Tailwind CSS, React Three Fiber, Post-Processing, GSAP &amp; Web Audio.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- V3 PROJECT 1: DRAGON TRAP V3 -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v3" data-category="game 3d">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-500/25 border border-amber-400/40 flex items-center justify-center text-2xl">
+                                🐉
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/45">
+                                    V3
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                    3D Game
+                                </span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Dragon Trap V3</h3>
+                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
+                            Major evolution of Dragon Trap V2 featuring an Armory &amp; 4-Relic Skill Tree, interactive 360° 3D Champion Inspector, Hold R-Click + WASD block dragging, pressure-plate Twin Gates, Bloom/Chromatic Aberration post-processing, 3-Zone AAA HUD, Comfort/Accessibility controls, and 16 achievements.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">React + TS</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Three.js (R3F)</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Post-Processing</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Blender GLB</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">GSAP + Web Audio</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                        <a href="https://timboslicedmg.github.io/dragon-trap-v3/" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
+                            Play 3D Game ↗
+                        </a>
+                        <a href="https://github.com/TimboSliceDMG/dragon-trap-v3" target="_blank" rel="noopener noreferrer"
+                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                            Code
+                        </a>
+                    </div>
+                </article>
+
+                <!-- NEXT V3 BUILD PLACEHOLDER -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between border-dashed" data-version="v3" data-category="placeholder">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-800/70 border border-slate-700/80 flex items-center justify-center text-2xl text-slate-400">
+                                ✨
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/45">
+                                    V3
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                                    In Development
+                                </span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-200 mb-2">More V3 Projects Incoming</h3>
+                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
+                            New interactive 3D games, post-processed R3F scenes, and creative web apps built on the V3 stack are currently in the works.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 text-xs text-slate-400 font-medium">
+                        Stay tuned on GitHub for upcoming V3 launches →
+                    </div>
+                </article>
+
+                <!-- ADD NEW V3 PROJECT CARD HERE: Copy the Dragon Trap V3 <article> block above -->
+
+            </div>
+        </section>
+
+        <!-- ==================== V2 PROJECTS ==================== -->
+        <section id="v2-projects" class="project-section mb-16 scroll-mt-24">
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-sky-400/20 text-sky-300 border border-sky-400/40">
+                            V2
+                        </span>
+                        <h2 class="text-2xl font-bold text-white">V2 Stack Builds</h2>
+                    </div>
+                    <p class="text-slate-400 text-sm">
+                        Modular interactive 3D and web projects built with React, TypeScript, Vite, Tailwind CSS, React Three Fiber, GSAP &amp; Web Audio.
                     </p>
                 </div>
             </div>
@@ -180,14 +261,14 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                 <!-- V2 PROJECT 1: KAIZEN GARDEN V2 -->
-                <article class="project-card glass-card-v2 rounded-2xl p-6 flex flex-col justify-between" data-version="v2" data-category="app 3d">
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v2" data-category="app 3d">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-500/25 border border-amber-400/40 flex items-center justify-center text-2xl">
                                 ⛩️
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-400/15 text-sky-300 border border-sky-400/35">
                                     V2
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
@@ -195,7 +276,7 @@
                                 </span>
                             </div>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Kaizen Garden v2</h3>
+                        <h3 class="text-xl font-bold text-white mb-2">Kaizen Garden V2</h3>
                         <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
                             An interactive 3D Kyoto Zen courtyard and mindful habit tracker featuring a 7-stage evolving procedural Bonsai, dynamic raked sand textures, 8 unlockable 3D relics, GSAP camera choreography, and a procedural Web Audio sound engine.
                         </p>
@@ -219,55 +300,15 @@
                     </div>
                 </article>
 
-                <!-- V2 PROJECT 2: DRAGON TRAP V3 -->
-                <article class="project-card glass-card-v2 rounded-2xl p-6 flex flex-col justify-between" data-version="v2" data-category="game 3d">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/30 via-orange-500/25 to-violet-500/30 border border-amber-400/55 flex items-center justify-center text-2xl">
-                                🐉
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950">
-                                    V3
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                                    3D Game
-                                </span>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Dragon Trap V3</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            Major evolution of Dragon Trap V2 featuring an Armory &amp; 4-Relic Skill Tree, interactive 360° 3D Champion Inspector, Hold R-Click + WASD block dragging, pressure-plate Twin Gates, Bloom/Chromatic Aberration post-processing, 3-Zone AAA HUD, Comfort/Accessibility controls, and 16 achievements.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">React + TS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Three.js (R3F)</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Post-Processing</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Blender GLB</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">GSAP + Web Audio</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="https://timboslicedmg.github.io/dragon-trap-v3/" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Play V3 Game ↗
-                        </a>
-                        <a href="https://github.com/TimboSliceDMG/dragon-trap-v3" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            Code
-                        </a>
-                    </div>
-                </article>
-
-                <!-- V2 PROJECT 3: DRAGON TRAP V2 -->
-                <article class="project-card glass-card-v2 rounded-2xl p-6 flex flex-col justify-between" data-version="v2" data-category="game 3d">
+                <!-- V2 PROJECT 2: DRAGON TRAP V2 -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v2" data-category="game 3d">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-500/25 border border-amber-400/40 flex items-center justify-center text-2xl">
                                 🐉
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-400/15 text-sky-300 border border-sky-400/35">
                                     V2
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
@@ -300,14 +341,14 @@
                 </article>
 
                 <!-- V2 PROJECT 3: SIMPLE DONUT 3D (LIVE 3D PREVIEW) -->
-                <article class="project-card glass-card-v2 rounded-2xl p-6 flex flex-col justify-between" data-version="v2" data-category="3d">
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v2" data-category="3d">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500/25 to-amber-500/25 border border-pink-400/40 flex items-center justify-center text-2xl">
                                 🍩
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-400/15 text-sky-300 border border-sky-400/35">
                                     V2
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
@@ -361,29 +402,6 @@
                     </div>
                 </article>
 
-                <!-- NEXT V2 BUILD PLACEHOLDER -->
-                <article class="project-card rounded-2xl p-6 flex flex-col justify-between border border-dashed border-slate-700/80 bg-slate-900/35" data-version="v2" data-category="placeholder">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-slate-800/70 border border-slate-700/80 flex items-center justify-center text-2xl text-slate-400">
-                                ✨
-                            </div>
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
-                                In Development
-                            </span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-200 mb-2">More V2 Projects Incoming</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                            New interactive 3D scenes, Blender-to-WebGL showcases, and creative web apps built on the React + TypeScript + R3F + GSAP stack are currently in the works.
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-slate-800/60 text-xs text-slate-500 font-medium">
-                        Stay tuned on GitHub for upcoming V2 launches →
-                    </div>
-                </article>
-
-                <!-- ADD NEW V2 PROJECT CARD HERE: Copy the Kaizen Garden v2 <article> block above -->
-
             </div>
         </section>
 
@@ -413,7 +431,7 @@
                                 🐉
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600/70">
                                     V1
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
@@ -421,8 +439,8 @@
                                 </span>
                             </div>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Dragon Trap</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Dragon Trap V1</h3>
+                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
                             A 2D top-down dark-fantasy block-pushing game with 5 handcrafted chambers, live BFS territory tracking, elemental dragon attacks, power-ups, and 3-star ratings.
                         </p>
                         <div class="flex flex-wrap gap-1.5 mb-6">
@@ -451,7 +469,7 @@
                                 🍗
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600/70">
                                     V1
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
@@ -460,7 +478,7 @@
                             </div>
                         </div>
                         <h3 class="text-xl font-bold text-white mb-2">Bethlehem Wing Tracker</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
                             A local directory and tracker for finding, comparing, and keeping up with the best wing spots and specials around Bethlehem, PA.
                         </p>
                         <div class="flex flex-wrap gap-1.5 mb-6">
@@ -489,7 +507,7 @@
                                 🌿
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600/70">
                                     V1
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
@@ -497,8 +515,8 @@
                                 </span>
                             </div>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Kaizen Garden (V1)</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Kaizen Garden V1</h3>
+                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
                             The original 1%-better-every-day habit &amp; task manager featuring an interactive Kyoto Zen Courtyard SVG diorama, a 7-stage evolving Bonsai, unlockable relics, a 10-min Spark timer, and 30-day heatmaps.
                         </p>
                         <div class="flex flex-wrap gap-1.5 mb-6">
@@ -527,7 +545,7 @@
                                 🧊
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600/70">
                                     V1
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
@@ -557,7 +575,7 @@
                         </div>
 
                         <h3 class="text-xl font-bold text-white mb-2">Low-Poly Props Pack</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
                             An interactive browser showcase of my original Blender low-poly 3D props—orbit, zoom, and inspect each engine-ready glTF/GLB model live.
                         </p>
                         <div class="flex flex-wrap gap-1.5 mb-6">
@@ -592,7 +610,7 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600/70">
                                     V1
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/35">
@@ -748,7 +766,7 @@
                         let show = false;
                         if (filter === 'all') {
                             show = true;
-                        } else if (filter === 'v2' || filter === 'v1') {
+                        } else if (filter === 'v3' || filter === 'v2' || filter === 'v1') {
                             show = version === filter;
                         } else {
                             show = !isPlaceholder && categories.includes(filter);
