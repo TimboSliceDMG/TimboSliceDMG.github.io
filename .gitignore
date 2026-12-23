@@ -4,6 +4,7 @@ dist/
 .env.*
 .netlify/
 .DS_Store
+*.tsbuildinfo
 data/*.db
 data/*.db-*
 *.blend1
