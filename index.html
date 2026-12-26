@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TimboMakes - Creative Technologist &amp; Rapid Prototyping</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -42,33 +41,29 @@
             border-color: #f5b841;
         }
 
-        model-viewer.card-viewer {
-            width: 100%;
-            height: 100%;
-            --poster-color: transparent;
+        details.archive-panel > summary {
+            list-style: none;
         }
 
-        .ost-eq-bar {
-            transition: height 0.14s ease-out;
+        details.archive-panel > summary::-webkit-details-marker {
+            display: none;
         }
 
-        .ost-track-btn.active {
-            background: rgba(139, 92, 246, 0.22);
-            border-color: rgba(167, 139, 250, 0.55);
-            color: #f5f3ff;
+        details.archive-panel[open] .archive-chevron {
+            transform: rotate(90deg);
         }
 
-        input[type="range"].ost-volume {
-            accent-color: #a78bfa;
+        .archive-chevron {
+            transition: transform 0.18s ease;
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
     <!-- Top Navigation -->
-    <nav class="w-full border-b border-slate-800/80 bg-[#090c14]/80 backdrop-blur-md sticky top-0 z-20">
-        <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2.5 group">
+    <nav class="w-full border-b border-slate-800/80 bg-[#090c14]/80 backdrop-blur-md sticky top-0 z-20" aria-label="Primary">
+        <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-2.5 group shrink-0">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center font-extrabold text-slate-950 shadow-lg">
                     TM
                 </div>
@@ -77,14 +72,14 @@
                 </span>
             </a>
 
-            <div class="flex items-center gap-3 sm:gap-4 text-sm font-medium">
-                <a href="#featured-projects" class="text-amber-300 hover:text-amber-200 transition-colors">Featured</a>
-                <a href="#v3-projects" class="text-slate-300 hover:text-amber-300 transition-colors">V3</a>
-                <a href="#v2-projects" class="text-slate-300 hover:text-amber-300 transition-colors">V2</a>
-                <a href="#v1-projects" class="text-slate-300 hover:text-amber-300 transition-colors">V1</a>
+            <div class="flex items-center gap-3 sm:gap-5 text-sm font-medium overflow-x-auto">
+                <a href="#featured-builds" class="text-amber-300 hover:text-amber-200 transition-colors whitespace-nowrap">Featured</a>
+                <a href="#tools-and-packs" class="text-slate-300 hover:text-amber-300 transition-colors whitespace-nowrap">Tools &amp; Packs</a>
+                <a href="#early-experiments" class="text-slate-300 hover:text-amber-300 transition-colors whitespace-nowrap">Archive</a>
+                <a id="nav-contact-link" href="#contact-fallback" class="text-slate-300 hover:text-amber-300 transition-colors whitespace-nowrap">Contact</a>
                 <a href="https://github.com/TimboSliceDMG" target="_blank" rel="noopener noreferrer"
-                   class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 transition-colors">
-                    GitHub Profile ↗
+                   class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 transition-colors whitespace-nowrap">
+                    GitHub
                 </a>
             </div>
         </div>
@@ -94,117 +89,86 @@
     <header class="max-w-5xl mx-auto px-5 pt-14 pb-10 w-full">
         <div class="flex flex-wrap items-center gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/35 text-emerald-300 text-xs font-semibold">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                 Creative Technologist &amp; Rapid Prototyping
             </div>
         </div>
         <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
             Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">TimboMakes</span>.
         </h1>
-        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed mb-6">
-            I build 3D web apps, browser games, and full-stack tools, and I ship them fast. Most projects here started as a quick experiment and grew into live demos with custom Blender models, synthesized Web Audio, and real backends.
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed mb-7">
+            My background spans graphic design, IST and business administration (Penn State World Campus), e-commerce, and live media. I do not write code by hand. I direct AI-accelerated workflows and 3D pipelines to turn rough ideas and messy no-code setups like AppSheet and Google Sheets into working web apps, 3D games, and reusable kits other makers can pick up. You get the product, UX, and visual direction shipped fast.
         </p>
 
         <!-- Primary Contact & Profile CTAs -->
-        <div class="flex flex-wrap items-center gap-2.5 mb-7">
-            <a href="https://github.com/TimboSliceDMG" target="_blank" rel="noopener noreferrer"
+        <div class="flex flex-wrap items-center gap-2.5 mb-8">
+            <a id="hero-contact-link" href="#contact-fallback"
                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
-                GitHub Profile ↗
+                Email TimboMakes
             </a>
-            <a href="#featured-projects"
+            <a href="#featured-builds"
                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-semibold text-xs sm:text-sm transition-colors">
-                See featured work
+                See featured builds
             </a>
             <a href="./r3f-glb-studio/"
+               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-medium text-xs sm:text-sm transition-colors">
+                Launch 3D Studio
+            </a>
+            <a href="https://github.com/TimboSliceDMG" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 font-medium text-xs sm:text-sm transition-colors">
-                Launch 3D Studio ↗
+                GitHub Profile
             </a>
         </div>
 
-        <!-- Current Stack Strip -->
-        <div class="flex flex-wrap items-center gap-2 text-xs mb-2.5">
-            <span class="text-slate-500 font-semibold uppercase tracking-wider mr-1">Core &amp; 3D Stack:</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">React 19 + TypeScript</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Vite</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Tailwind CSS v4</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Three.js / R3F</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Post-Processing</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">GSAP</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Web Audio API</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">Blender / MagicaVoxel (Draco GLB)</span>
-        </div>
+        <!-- What I Do Strip -->
         <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="text-slate-500 font-semibold uppercase tracking-wider mr-1">State, Backend &amp; Workflow:</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-cyan-200 font-medium">Zustand</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-amber-200 font-medium">React Hook Form + Zod</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">TanStack Query</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-emerald-200 font-medium">Supabase (Postgres, RLS, Edge Functions)</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">SQLite</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-sky-200 font-medium">Cloudflare Pages + GitHub Pages</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-purple-200 font-medium">Vitest + RTL + Playwright/Axe</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200 font-medium">GitHub Actions CI</span>
+            <span class="text-slate-400 font-semibold uppercase tracking-wider mr-1">What I do:</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700/80 text-sky-200 font-medium">AppSheet &amp; Sheets to Web Apps</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700/80 text-emerald-200 font-medium">AI-Directed Rapid Prototyping</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700/80 text-amber-200 font-medium">Interactive 3D &amp; Blender Pipelines</span>
+            <span class="px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700/80 text-cyan-200 font-medium">Starter Kits &amp; Maker Tools</span>
         </div>
+        <p id="contact-fallback" class="mt-3 text-xs text-slate-400">
+            Need an AppSheet setup turned into a real web app, or a fast prototype to test an idea? Reach me at <span id="contact-address-text" class="text-amber-300 font-medium">TimboMakes [at] proton.me</span>.
+        </p>
     </header>
 
-    <!-- Projects Section -->
+    <!-- Main Content -->
     <main id="projects" class="max-w-5xl mx-auto px-5 pb-20 w-full flex-1">
-        <!-- Global Filter Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-slate-800/80">
-            <div class="flex flex-wrap items-center gap-2">
-                <button class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="all">
-                    All Projects
-                </button>
-                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="featured">
-                    Featured
-                </button>
-                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="v3">
-                    V3 Only
-                </button>
-                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="v2">
-                    V2 Only
-                </button>
-                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="v1">
-                    V1 Only
-                </button>
-                <span class="hidden sm:inline-block w-px h-4 bg-slate-800 mx-1"></span>
-                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="fullstack">
-                    Full-Stack
-                </button>
-                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="3d">
-                    3D &amp; WebGL
-                </button>
-                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="app">
-                    Web Apps
-                </button>
-                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="game">
-                    Games
-                </button>
-                <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors" data-filter="audio">
-                    Audio / OST
-                </button>
-            </div>
+        <!-- Filter Bar -->
+        <div class="flex flex-wrap items-center gap-2 pb-6 mb-10 border-b border-slate-800/80" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors cursor-pointer" data-filter="all">
+                All
+            </button>
+            <button type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors cursor-pointer" data-filter="webapp">
+                Web Apps
+            </button>
+            <button type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors cursor-pointer" data-filter="3dgame">
+                3D &amp; Games
+            </button>
+            <button type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 transition-colors cursor-pointer" data-filter="tools">
+                Tools &amp; Packs
+            </button>
         </div>
 
-        <!-- ==================== FEATURED FLAGSHIP PROJECTS ==================== -->
-        <section id="featured-projects" class="project-section mb-16 scroll-mt-24">
-            <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
-                <div>
-                    <div class="flex items-center gap-2.5 mb-1.5">
-                        <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-gradient-to-r from-emerald-400 to-sky-400 text-slate-950">
-                            FEATURED
-                        </span>
-                        <h2 class="text-2xl font-bold text-white">Featured projects</h2>
-                    </div>
-                    <p class="text-slate-400 text-sm">
-                        The builds I am most proud of right now: a B2B warehouse portal, a 3D puzzle game, a local wing tracker, a Zen habit app, and my own GLB inspector. Earlier versions sit in the archive below.
-                    </p>
+        <!-- SECTION 1: FEATURED BUILDS -->
+        <section id="featured-builds" class="project-section mb-16 scroll-mt-24">
+            <div class="mb-6">
+                <div class="flex items-center gap-2.5 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-gradient-to-r from-emerald-400 to-sky-400 text-slate-950">
+                        FEATURED
+                    </span>
+                    <h2 class="text-2xl font-bold text-white">Featured builds</h2>
                 </div>
+                <p class="text-slate-400 text-sm">
+                    Four live builds covering business portals, 3D game development, local web apps, and habit tools.
+                </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-                <!-- FLAGSHIP 1: CORESYNC LOGISTICS INVENTORY & CLIENT PORTAL -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-featured="true" data-version="v3" data-category="app fullstack">
+                <!-- FEATURED 1: CORESYNC LOGISTICS -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="webapp">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500/25 to-indigo-500/25 border border-sky-400/40 flex items-center justify-center text-sm font-extrabold text-sky-200">
@@ -215,7 +179,7 @@
                                     No Login Demo
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                                    B2B Full-Stack
+                                    B2B Portal
                                 </span>
                             </div>
                         </div>
@@ -226,26 +190,25 @@
                                 alt="CoreSync Logistics Inventory and Client Portal live preview"
                                 loading="lazy"
                                 class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
-                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-sky-200">
+                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700/70 text-[10px] font-medium text-sky-200">
                                 Interactive B2B Portal
                             </span>
                         </a>
                         <h3 class="text-xl font-bold text-white mb-2">CoreSync Logistics - Inventory &amp; Client Portal</h3>
                         <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            A public demo of a B2B warehouse portal built to replace a messy Sheets, AppSheet, and Softr stack. Switch between Admin and Client roles to test the shipment ledger, QR scanner, and lazy-loaded 6-tab Excel and PDF exports. Lazy-loading those exports cut the initial JS bundle from 425 kB to 214 kB gzipped.
+                            Replaced a messy Google Sheets, AppSheet, and Softr warehouse setup with one working web portal. Switch between Admin and Client roles to test the shipment ledger, QR scanner, and lazy-loaded 6-tab Excel and PDF exports. Moving those heavy exports to lazy loading cut the initial JS bundle from 425 kB to 214 kB gzipped.
                         </p>
                         <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-sky-200 text-[11px] font-medium">React 19 + TS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-emerald-200 text-[11px] font-medium">Supabase RLS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">FedEx API + Cron</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">SheetJS + QR</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Tailwind v4</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-sky-200 text-[11px] font-medium">AppSheet Conversion</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-emerald-200 text-[11px] font-medium">Role Switching</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Excel + PDF Exports</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">QR Scanner</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
                         <a href="https://timboslicedmg.github.io/inventory-portal-demo/" target="_blank" rel="noopener noreferrer"
                            class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Launch Live Demo ↗
+                            Launch Live Demo
                         </a>
                         <a href="https://github.com/TimboSliceDMG/inventory-portal-demo" target="_blank" rel="noopener noreferrer"
                            class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
@@ -254,16 +217,16 @@
                     </div>
                 </article>
 
-                <!-- FLAGSHIP 2: DRAGON TRAP V3 -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-featured="true" data-version="v3" data-category="game 3d">
+                <!-- FEATURED 2: DRAGON TRAP V3 -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="3dgame">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-500/25 border border-amber-400/40 flex items-center justify-center text-2xl">
-                                🐉
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-500/25 border border-amber-400/40 flex items-center justify-center text-sm font-extrabold text-amber-200">
+                                DT
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/45">
-                                    V3 Flagship
+                                    Road to Steam
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                                     3D Game
@@ -277,26 +240,25 @@
                                 alt="Dragon Trap V3 3D isometric dungeon gameplay preview"
                                 loading="lazy"
                                 class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105" />
-                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-emerald-200">
+                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700/70 text-[10px] font-medium text-emerald-200">
                                 60fps 3D Gameplay
                             </span>
                         </a>
                         <h3 class="text-xl font-bold text-white mb-2">Dragon Trap V3</h3>
                         <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            An isometric 3D puzzle-action game running at 60fps with zero per-frame React re-renders. Push blocks to trap dragons using real-time BFS territory checks, unlock relics in the Armory, and inspect your champion in 360°. Includes custom Blender .glb models, bloom post-processing, comfort toggles, and a 7-track synthwave soundtrack built in Web Audio.
+                            Push blocks to corner dragons using real-time BFS territory checks, unlock relics in the 4-Relic Armory, and inspect your champion in 360 degrees. Built with custom Blender .glb models, bloom post-processing, and a 7-track synthwave soundtrack made in Web Audio. This is my main active game project, heading toward a full Steam release.
                         </p>
                         <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">React + TS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Three.js (R3F)</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Post-Processing</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200 text-[11px] font-medium">Isometric 3D</span>
                             <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Blender GLB</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">GSAP + Web Audio</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Web Audio OST</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-emerald-200 text-[11px] font-medium">Steam Track</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
                         <a href="https://timboslicedmg.github.io/dragon-trap-v3/" target="_blank" rel="noopener noreferrer"
                            class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Play 3D Game ↗
+                            Play 3D Game
                         </a>
                         <a href="https://github.com/TimboSliceDMG/dragon-trap-v3" target="_blank" rel="noopener noreferrer"
                            class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
@@ -305,19 +267,68 @@
                     </div>
                 </article>
 
-                <!-- FLAGSHIP 3: BETHLEHEM WING TRACKER V2 -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-featured="true" data-version="v3" data-category="app fullstack">
+                <!-- FEATURED 3: KAIZEN GARDEN V2 -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="3dgame webapp">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/25 to-rose-500/25 border border-orange-400/40 flex items-center justify-center text-2xl">
-                                🍗
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-500/25 border border-amber-400/40 flex items-center justify-center text-sm font-extrabold text-emerald-200">
+                                KG
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-400/15 text-sky-300 border border-sky-400/35">
-                                    V2 Live
+                                    Live 3D App
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                                    Habit Tracker
+                                </span>
+                            </div>
+                        </div>
+                        <a href="https://timboslicedmg.github.io/kaizen-garden-v2/" target="_blank" rel="noopener noreferrer"
+                           class="block relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4">
+                            <img
+                                src="./assets/media-kit/kaizen-night-clean.png"
+                                alt="Kaizen Garden V2 3D Kyoto Zen Courtyard preview"
+                                loading="lazy"
+                                class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105" />
+                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700/70 text-[10px] font-medium text-amber-200">
+                                3D Courtyard Preview
+                            </span>
+                        </a>
+                        <h3 class="text-xl font-bold text-white mb-2">Kaizen Garden V2</h3>
+                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
+                            Completing daily habits grows a 7-stage procedural Bonsai inside a Kyoto Zen courtyard, rakes the sand, and unlocks 8 relics. Camera moves run on GSAP, and every chime and ambient tone is generated directly by the Web Audio API.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200 text-[11px] font-medium">3D Courtyard</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Procedural Bonsai</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Web Audio</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                        <a href="https://timboslicedmg.github.io/kaizen-garden-v2/" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
+                            Launch 3D App
+                        </a>
+                        <a href="https://github.com/TimboSliceDMG/kaizen-garden-v2" target="_blank" rel="noopener noreferrer"
+                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                            Code
+                        </a>
+                    </div>
+                </article>
+
+                <!-- FEATURED 4: BETHLEHEM WING TRACKER V2 -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="webapp">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/25 to-rose-500/25 border border-orange-400/40 flex items-center justify-center text-sm font-extrabold text-orange-200">
+                                BW
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-400/15 text-sky-300 border border-sky-400/35">
+                                    Live PWA
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                                    Full-Stack PWA
+                                    Community App
                                 </span>
                             </div>
                         </div>
@@ -328,26 +339,24 @@
                                 alt="Bethlehem Wing Tracker V2 community PWA preview"
                                 loading="lazy"
                                 class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
-                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-amber-200">
+                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700/70 text-[10px] font-medium text-amber-200">
                                 Live PWA Preview
                             </span>
                         </a>
                         <h3 class="text-xl font-bold text-white mb-2">Bethlehem Wing Tracker V2</h3>
                         <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            A community chicken wing guide for Bethlehem, PA backed by Supabase Postgres and Row-Level Security. Rate spots across three weighted categories, browse a dark-mode Leaflet map, and stamp your Wing Passport. Ships with local SQLite seed scripts for fast offline testing.
+                            Built for tracking wing spots around Bethlehem, PA without juggling group chats and notes. Users rate places across three weighted categories, browse a dark-mode Leaflet map, and stamp a Wing Passport backed by Supabase Postgres and Row-Level Security.
                         </p>
                         <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">React 19 + TS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-emerald-200 text-[11px] font-medium">Supabase Postgres + RLS</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200 text-[11px] font-medium">Supabase RLS</span>
                             <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Leaflet Map</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">SQLite</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-sky-200 text-[11px] font-medium">GitHub Pages</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Weighted Rankings</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
                         <a href="https://timboslicedmg.github.io/bethlehem-wing-tracker-v2/" target="_blank" rel="noopener noreferrer"
                            class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Launch Live PWA ↗
+                            Launch Live PWA
                         </a>
                         <a href="https://github.com/TimboSliceDMG/bethlehem-wing-tracker-v2" target="_blank" rel="noopener noreferrer"
                            class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
@@ -356,1699 +365,253 @@
                     </div>
                 </article>
 
-                <!-- FLAGSHIP 4: KAIZEN GARDEN V2 -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-featured="true" data-version="v2" data-category="app 3d">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-500/25 border border-amber-400/40 flex items-center justify-center text-2xl">
-                                ⛩️
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-400/15 text-sky-300 border border-sky-400/35">
-                                    V2 Flagship
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
-                                    3D Web App
-                                </span>
-                            </div>
-                        </div>
-                        <a href="https://timboslicedmg.github.io/kaizen-garden-v2/" target="_blank" rel="noopener noreferrer"
-                           class="block relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4">
-                            <img
-                                src="./assets/media-kit/kaizen-night-clean.png"
-                                alt="Kaizen Garden V2 3D Kyoto Zen Courtyard preview"
-                                loading="lazy"
-                                class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105" />
-                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-amber-200">
-                                3D Courtyard Preview
-                            </span>
-                        </a>
-                        <h3 class="text-xl font-bold text-white mb-2">Kaizen Garden V2</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            A 3D Kyoto Zen courtyard tied to a daily habit tracker. Completing habits grows a 7-stage procedural Bonsai, rakes the sand, and unlocks 8 courtyard relics. Camera transitions run on GSAP, and every chime and ambient tone comes straight from the Web Audio API.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">React + TS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Three.js (R3F)</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">GSAP</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Web Audio</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="https://timboslicedmg.github.io/kaizen-garden-v2/" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Launch 3D App ↗
-                        </a>
-                        <a href="https://github.com/TimboSliceDMG/kaizen-garden-v2" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            Code
-                        </a>
-                    </div>
-                </article>
+            </div>
+        </section>
 
-                <!-- FLAGSHIP 5: R3F GLB STUDIO -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-featured="true" data-version="v3" data-category="3d app">
+        <!-- SECTION 2: TOOLS, PACKS & WORKFLOWS -->
+        <section id="tools-and-packs" class="project-section mb-16 scroll-mt-24">
+            <div class="mb-6">
+                <div class="flex items-center gap-2.5 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-gradient-to-r from-cyan-400 to-amber-400 text-slate-950">
+                        TOOLS
+                    </span>
+                    <h2 class="text-2xl font-bold text-white">Tools, packs &amp; workflows</h2>
+                </div>
+                <p class="text-slate-400 text-sm">
+                    The 3D viewer plugin, compressed prop packs, and automated pipelines that power my builds and upcoming starter kits.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- TOOL 1: R3F GLB STUDIO -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="tools 3dgame">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/25 to-sky-500/25 border border-cyan-400/40 flex items-center justify-center text-sm font-extrabold text-cyan-200">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500/25 to-sky-500/25 border border-cyan-400/40 flex items-center justify-center text-sm font-extrabold text-cyan-200">
                                 3D
                             </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/45">
-                                    V3 Flagship
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                                    3D Inspector
-                                </span>
-                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                                Plugin &amp; Starter Kit
+                            </span>
                         </div>
                         <a href="./r3f-glb-studio/" target="_blank" rel="noopener noreferrer"
-                           class="block relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4">
+                           class="block relative h-40 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4">
                             <img
                                 src="./assets/media-kit/r3f-glb-studio-preview.png"
                                 alt="R3F GLB Studio custom 3D and voxel asset inspector preview"
                                 loading="lazy"
                                 class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105" />
-                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-cyan-200">
-                                Drag &amp; Drop .GLB + Packs
+                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700/70 text-[10px] font-medium text-cyan-200">
+                                v1.2 Live Inspector
                             </span>
                         </a>
-                        <h3 class="text-xl font-bold text-white mb-2">R3F GLB Studio</h3>
+                        <h3 class="text-lg font-bold text-white mb-2">R3F GLB Studio (v1.2)</h3>
                         <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            My own React Three Fiber inspector (v1.2) for testing .glb files and asset packs. Drop a single model or a whole folder to check triangle counts, materials, lighting pedestals, and HDR bloom, then grab a PNG snapshot. Supports URL pack deep-links, lazy .zip loading, and headless Blender export scripts.
+                            Drag and drop a single .glb model or an entire folder to inspect triangle counts, materials, lighting pedestals, and HDR bloom, then save PNG snapshots. Ties directly into my creator workflow plugin and upcoming starter kit.
                         </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-cyan-200 text-[11px] font-medium">React 19 + TS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">Three.js (R3F)</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Post-Processing</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">GSAP + Vitest</span>
-                        </div>
                     </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                    <div class="flex items-center gap-2 pt-4 border-t border-slate-800/80">
                         <a href="./r3f-glb-studio/" target="_blank" rel="noopener noreferrer"
                            class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Launch 3D Viewer ↗
+                            Launch 3D Viewer
                         </a>
-                        <span class="px-3 py-2 rounded-lg bg-slate-900/90 text-cyan-300 font-mono font-semibold text-[11px] border border-slate-700/80">
-                            Starter Kit
-                        </span>
                     </div>
                 </article>
 
-                <!-- FLAGSHIP 6: LOW-POLY FOREST PACK V3 -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-featured="true" data-version="v3" data-category="3d app">
+                <!-- TOOL 2: LOW-POLY FOREST PACK V3 -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="tools 3dgame">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-teal-500/25 border border-emerald-400/40 flex items-center justify-center text-2xl">
-                                🌲
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500/25 to-teal-500/25 border border-emerald-400/40 flex items-center justify-center text-sm font-extrabold text-emerald-200">
+                                FP
                             </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/45">
-                                    V3 Pipeline
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                                    3D Asset Pack
-                                </span>
-                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                154 KB Pack
+                            </span>
                         </div>
                         <a href="./r3f-glb-studio/?pack=low-poly-forest" target="_blank" rel="noopener noreferrer"
-                           class="block relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4">
+                           class="block relative h-40 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4">
                             <img
                                 src="./assets/media-kit/low-poly-forest-v3-preview.png"
                                 alt="Low-Poly Forest Pack V3 inside R3F GLB Studio"
                                 loading="lazy"
                                 class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105" />
-                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-emerald-200">
-                                6 Draco GLBs (154 KB)
+                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700/70 text-[10px] font-medium text-emerald-200">
+                                6 Draco GLBs
                             </span>
                         </a>
-                        <h3 class="text-xl font-bold text-white mb-2">Low-Poly Forest Pack V3</h3>
+                        <h3 class="text-lg font-bold text-white mb-2">Low-Poly Forest Pack V3</h3>
                         <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            Six low-poly forest props modeled in Blender 5.1 (tree, pine, rock, bush, fallen log, and mushrooms). A headless CLI script Draco-compresses the pack from 391 KB down to 154 KB total, and you can inspect every prop live in R3F GLB Studio.
+                            Six props modeled in Blender 5.1 (tree, pine, rock, bush, fallen log, mushrooms). A headless CLI script Draco-compresses the pack from 391 KB down to 154 KB total so it loads fast inside R3F GLB Studio.
                         </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-emerald-200 text-[11px] font-medium">Blender 5.1 CLI</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-cyan-200 text-[11px] font-medium">Draco GLB</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">R3F GLB Studio</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">6 Props</span>
-                        </div>
                     </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                    <div class="flex items-center gap-2 pt-4 border-t border-slate-800/80">
                         <a href="./r3f-glb-studio/?pack=low-poly-forest" target="_blank" rel="noopener noreferrer"
                            class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Inspect 6-Prop Pack ↗
-                        </a>
-                        <span class="px-3 py-2 rounded-lg bg-slate-900/90 text-emerald-300 font-mono font-semibold text-[11px] border border-slate-700/80">
-                            154 KB Pack
-                        </span>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- Evolution Archive Divider -->
-        <div id="archive-divider" class="flex items-center gap-4 my-12">
-            <div class="h-px flex-1 bg-slate-800/90"></div>
-            <span class="text-xs font-bold uppercase tracking-widest text-slate-400">
-                Archive (V3 to V1)
-            </span>
-            <div class="h-px flex-1 bg-slate-800/90"></div>
-        </div>
-
-        <!-- ==================== V3 PROJECTS (CURRENT STACK) ==================== -->
-        <section id="v3-projects" class="project-section mb-16 scroll-mt-24">
-            <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
-                <div>
-                    <div class="flex items-center gap-2.5 mb-1.5">
-                        <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950">
-                            V3
-                        </span>
-                        <h2 class="text-2xl font-bold text-white">Current stack builds</h2>
-                    </div>
-                    <p class="text-slate-400 text-sm">
-                        Recent builds on React, TypeScript, React Three Fiber, and Vite.
-                    </p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                <!-- V3 PROJECT 1: DRAGON TRAP V3 -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v3" data-category="game 3d">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-500/25 border border-amber-400/40 flex items-center justify-center text-2xl">
-                                🐉
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/45">
-                                    V3
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                                    3D Game
-                                </span>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Dragon Trap V3</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            Adds an Armory and 4-Relic skill tree, a 360° champion inspector, right-click block dragging, and pressure-plate Twin Gates on top of V2. Also brings bloom post-processing, comfort controls, and 16 achievements.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">React + TS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Three.js (R3F)</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Post-Processing</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Blender GLB</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">GSAP + Web Audio</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="https://timboslicedmg.github.io/dragon-trap-v3/" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Play 3D Game ↗
-                        </a>
-                        <a href="https://github.com/TimboSliceDMG/dragon-trap-v3" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            Code
+                            Inspect 6-Prop Pack
                         </a>
                     </div>
                 </article>
 
-                <!-- V3 PROJECT 2: CORESYNC INVENTORY PORTAL DEMO -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v3" data-category="app fullstack">
+                <!-- TOOL 3: MAGICAVOXEL TO BLENDER TO R3F PIPELINE -->
+                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="tools 3dgame">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500/25 to-indigo-500/25 border border-sky-400/40 flex items-center justify-center text-sm font-extrabold text-sky-200">
-                                CS
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-500/25 to-cyan-500/25 border border-rose-400/40 flex items-center justify-center text-sm font-extrabold text-rose-200">
+                                VX
                             </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/45">
-                                    V3
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                                    B2B Portal
-                                </span>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">CoreSync Inventory Portal</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            Public warehouse portal demo with instant Admin and Client role switching, check-in/out tracking, Excel and PDF exports, and QR barcode scanning.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-sky-200 text-[11px] font-medium">React 19 + TS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-emerald-200 text-[11px] font-medium">Supabase RLS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">SheetJS + QR</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="https://timboslicedmg.github.io/inventory-portal-demo/" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Open Demo ↗
-                        </a>
-                        <a href="https://github.com/TimboSliceDMG/inventory-portal-demo" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            Code
-                        </a>
-                    </div>
-                </article>
-
-                <!-- V3 PROJECT 3: BETHLEHEM WING TRACKER V2 -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v3" data-category="app fullstack">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/25 to-rose-500/25 border border-orange-400/40 flex items-center justify-center text-2xl">
-                                🍗
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/45">
-                                    V3 Stack
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                                    Full-Stack PWA
-                                </span>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Bethlehem Wing Tracker V2</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            Rebuilt as a modular React PWA with live Supabase Postgres reviews, a dark-mode Leaflet map, a Wing Passport, and local SQLite dev scripts.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">React 19 + TS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-emerald-200 text-[11px] font-medium">Supabase</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Leaflet</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="https://timboslicedmg.github.io/bethlehem-wing-tracker-v2/" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Launch PWA ↗
-                        </a>
-                        <a href="https://github.com/TimboSliceDMG/bethlehem-wing-tracker-v2" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            Code
-                        </a>
-                    </div>
-                </article>
-
-                <!-- V3 PROJECT 4: VOXEL MUSHROOM SHOWCASE (V3 STACK WORKFLOW PREVIEW) -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-version="v3" data-category="3d app">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500/25 to-cyan-500/25 border border-rose-400/40 flex items-center justify-center text-2xl">
-                                🍄
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/45">
-                                    V3 Workflow
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">
-                                    3D Pipeline
-                                </span>
-                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                                1 Draw Call
+                            </span>
                         </div>
                         <a href="./r3f-glb-studio/?pack=voxel-showcase" target="_blank" rel="noopener noreferrer"
-                           class="block relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4">
+                           class="block relative h-40 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4">
                             <img
                                 src="./assets/media-kit/voxel-mushroom-v3-preview.png"
-                                alt="Voxel Mushroom Showcase V3 stack output workflow preview"
+                                alt="Voxel Mushroom Showcase inside R3F GLB Studio"
                                 loading="lazy"
                                 class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105" />
-                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-cyan-200">
+                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700/70 text-[10px] font-medium text-cyan-200">
                                 27.4 KB Watertight GLB
                             </span>
                         </a>
-                        <h3 class="text-xl font-bold text-white mb-2">MagicaVoxel -> Blender -> R3F Pipeline</h3>
+                        <h3 class="text-lg font-bold text-white mb-2">MagicaVoxel to Blender to R3F Pipeline</h3>
                         <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            An automated pipeline from MagicaVoxel to Blender 5.1 to the browser. It turns 6,882 voxels into a watertight 27.4 KB Draco GLB (1 draw call, 14,612 tris, zero holes) with a 256x1 palette texture and selective emissive bloom.
+                            An automated headless workflow that turns 6,882 voxels into a watertight 27.4 KB Draco GLB (14,612 tris, 1 draw call, zero holes) with a 256x1 palette texture and selective emissive bloom.
                         </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-rose-200 text-[11px] font-medium">MagicaVoxel</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">Blender CLI</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-cyan-200 text-[11px] font-medium">Draco GLB</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">R3F + Bloom</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">GSAP HUD</span>
-                        </div>
                     </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
+                    <div class="flex items-center gap-2 pt-4 border-t border-slate-800/80">
                         <a href="./r3f-glb-studio/?pack=voxel-showcase" target="_blank" rel="noopener noreferrer"
                            class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Inspect in 3D Viewer ↗
+                            Inspect in 3D Viewer
                         </a>
-                        <span class="px-3 py-2 rounded-lg bg-slate-900/90 text-emerald-300 font-mono font-semibold text-[11px] border border-slate-700/80">
-                            1 Draw Call
-                        </span>
                     </div>
                 </article>
-
-                <!-- V3 PROJECT 5: R3F GLB STUDIO (CUSTOM 3D INSPECTOR & TEMPLATE) -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-version="v3" data-category="3d app">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/25 to-sky-500/25 border border-cyan-400/40 flex items-center justify-center text-sm font-extrabold text-cyan-200">
-                                3D
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/45">
-                                    V3 Stack
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                                    3D Inspector
-                                </span>
-                            </div>
-                        </div>
-                        <a href="./r3f-glb-studio/" target="_blank" rel="noopener noreferrer"
-                           class="block relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4">
-                            <img
-                                src="./assets/media-kit/r3f-glb-studio-preview.png"
-                                alt="R3F GLB Studio custom interactive 3D and voxel model viewer preview"
-                                loading="lazy"
-                                class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105" />
-                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-cyan-200">
-                                Drag &amp; Drop .GLB
-                            </span>
-                        </a>
-                        <h3 class="text-xl font-bold text-white mb-2">R3F GLB Studio</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            My own React Three Fiber inspector (v1.2) for testing .glb files and asset packs. Drop a file or folder to inspect triangle counts, scale normalization, lighting pedestals, and HDR bloom, then export PNG snapshots.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-cyan-200 text-[11px] font-medium">React 19 + TS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">Three.js (R3F)</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Post-Processing</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">GSAP + Tailwind</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-emerald-200 text-[11px] font-medium">Vitest</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="./r3f-glb-studio/" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Launch 3D Viewer ↗
-                        </a>
-                        <span class="px-3 py-2 rounded-lg bg-slate-900/90 text-cyan-300 font-mono font-semibold text-[11px] border border-slate-700/80">
-                            Starter Kit
-                        </span>
-                    </div>
-                </article>
-
-                <!-- V3 PROJECT 6: LOW-POLY FOREST ASSET PACK (V3 STACK + R3F GLB STUDIO) -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-version="v3" data-category="3d app">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-teal-500/25 border border-emerald-400/40 flex items-center justify-center text-2xl">
-                                🌲
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/45">
-                                    V3 Stack
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                                    3D Asset Pack
-                                </span>
-                            </div>
-                        </div>
-                        <a href="./r3f-glb-studio/?pack=low-poly-forest" target="_blank" rel="noopener noreferrer"
-                           class="block relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4">
-                            <img
-                                src="./assets/media-kit/low-poly-forest-v3-preview.png"
-                                alt="Low-Poly Forest Asset Pack V3 inside R3F GLB Studio viewer"
-                                loading="lazy"
-                                class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105" />
-                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-emerald-200">
-                                6 Draco GLBs (154 KB)
-                            </span>
-                        </a>
-                        <h3 class="text-xl font-bold text-white mb-2">Low-Poly Forest Pack V3</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            Six low-poly forest props modeled in Blender 5.1 and Draco-compressed via headless CLI from 391 KB down to 154 KB total. Hosted directly inside R3F GLB Studio with live pack switching and Forest IBL lighting.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-emerald-200 text-[11px] font-medium">Blender 5.1 CLI</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-cyan-200 text-[11px] font-medium">Draco GLB</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">R3F GLB Studio</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">6 Props</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="./r3f-glb-studio/?pack=low-poly-forest" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Inspect 6-Prop Pack ↗
-                        </a>
-                        <span class="px-3 py-2 rounded-lg bg-slate-900/90 text-emerald-300 font-mono font-semibold text-[11px] border border-slate-700/80">
-                            154 KB Pack
-                        </span>
-                    </div>
-                </article>
-
-                <!-- ADD NEW V3 PROJECT CARD HERE: Copy the Dragon Trap V3 <article> block above -->
 
             </div>
         </section>
 
-        <!-- ==================== V2 PROJECTS ==================== -->
-        <section id="v2-projects" class="project-section mb-16 scroll-mt-24">
-            <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
-                <div>
-                    <div class="flex items-center gap-2.5 mb-1.5">
-                        <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-sky-400/20 text-sky-300 border border-sky-400/40">
-                            V2
+        <!-- SECTION 3: EARLY EXPERIMENTS (COLLAPSED ARCHIVE) -->
+        <section id="early-experiments" class="scroll-mt-24">
+            <details class="archive-panel rounded-2xl border border-slate-800/90 bg-slate-950/55 overflow-hidden">
+                <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer hover:bg-slate-900/60 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700">
+                            Archive
                         </span>
-                        <h2 class="text-2xl font-bold text-white">V2 builds</h2>
-                    </div>
-                    <p class="text-slate-400 text-sm">
-                        First move from single-file scripts to modular React, Three.js, and Vite.
-                    </p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                <!-- V2 PROJECT 1: KAIZEN GARDEN V2 -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group" data-version="v2" data-category="app 3d">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-500/25 border border-amber-400/40 flex items-center justify-center text-2xl">
-                                ⛩️
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-400/15 text-sky-300 border border-sky-400/35">
-                                    V2
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
-                                    3D Web App
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Visual Hero Preview -->
-                        <a href="https://timboslicedmg.github.io/kaizen-garden-v2/" target="_blank" rel="noopener noreferrer"
-                           class="block relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4">
-                            <img
-                                src="./assets/media-kit/kaizen-night-clean.png"
-                                alt="Kaizen Garden V2 3D Kyoto Zen Courtyard preview"
-                                loading="lazy"
-                                class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105" />
-                            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-amber-200">
-                                3D Courtyard Preview
-                            </span>
-                        </a>
-
-                        <h3 class="text-xl font-bold text-white mb-2">Kaizen Garden V2</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            A 3D Kyoto Zen courtyard habit tracker with a 7-stage procedural Bonsai, dynamic raked sand, and 8 unlockable relics. Built with React Three Fiber, GSAP camera moves, and a Web Audio sound engine.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">React + TS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Three.js (R3F)</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">GSAP</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Web Audio</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Tailwind CSS</span>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-100">Early experiments &amp; build log (V1 / V2 archive)</h2>
+                            <p class="text-xs text-slate-400">Where the current projects started before moving into Featured and Tools.</p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="https://timboslicedmg.github.io/kaizen-garden-v2/" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Launch 3D App ↗
-                        </a>
-                        <a href="https://github.com/TimboSliceDMG/kaizen-garden-v2" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            Code
-                        </a>
-                    </div>
-                </article>
+                    <span class="archive-chevron text-slate-400 font-mono text-sm shrink-0">&gt;</span>
+                </summary>
 
-                <!-- V2 PROJECT 2: DRAGON TRAP V2 -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v2" data-category="game 3d">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/25 to-amber-500/25 border border-amber-400/40 flex items-center justify-center text-2xl">
-                                🐉
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-400/15 text-sky-300 border border-sky-400/35">
-                                    V2
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                                    3D Game
-                                </span>
-                            </div>
+                <div class="px-6 pb-6 pt-2 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-4 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-white mb-1">Dragon Trap V2</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed mb-3">First 3D isometric build with Blender GLB models, 3-block pushing, and 10 achievements.</p>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Dragon Trap V2</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            The first 3D version of Dragon Trap, built with custom Blender models, 3-block chain pushing, and real-time BFS territory checks. Includes elemental dragon AI, a hidden 15-second chamber, a 7-track synthwave jukebox, and 10 achievements.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">React + TS</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Three.js (R3F)</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Blender GLB</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">GSAP</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Web Audio</span>
+                        <div class="flex gap-2 text-xs font-semibold">
+                            <a href="https://timboslicedmg.github.io/dragon-trap-v2/" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200">Play</a>
+                            <a href="https://github.com/TimboSliceDMG/dragon-trap-v2" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-200">Code</a>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="https://timboslicedmg.github.io/dragon-trap-v2/" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Play 3D Game ↗
-                        </a>
-                        <a href="https://github.com/TimboSliceDMG/dragon-trap-v2" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            Code
-                        </a>
-                    </div>
-                </article>
 
-                <!-- V2 PROJECT 3: SIMPLE DONUT 3D (LIVE 3D PREVIEW) -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v2" data-category="3d">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500/25 to-amber-500/25 border border-pink-400/40 flex items-center justify-center text-2xl">
-                                🍩
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-400/15 text-sky-300 border border-sky-400/35">
-                                    V2
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
-                                    3D Asset
-                                </span>
-                            </div>
+                    <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-4 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-white mb-1">Dragon Trap V1</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed mb-3">Original 2D HTML5 Canvas block-pushing game with 5 chambers and live BFS tracking.</p>
                         </div>
-
-                        <!-- Live Interactive 3D Preview Box -->
-                        <div class="relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-gradient-to-b from-slate-900 to-slate-950 mb-4">
-                            <model-viewer
-                                id="donut-card-preview"
-                                class="card-viewer"
-                                src="./assets/SimpleDonut.glb"
-                                auto-rotate
-                                rotation-per-second="30deg"
-                                camera-controls
-                                disable-zoom
-                                camera-orbit="30deg 62deg auto"
-                                shadow-intensity="1"
-                                exposure="1.05"
-                                environment-image="neutral"
-                                alt="Interactive spinning preview of Simple Donut 3D asset">
-                            </model-viewer>
-                            <span id="donut-preview-badge"
-                                  class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-slate-300">
-                                Loading 3D...
-                            </span>
-                        </div>
-
-                        <h3 class="text-xl font-bold text-white mb-2">Simple Donut 3D</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            The mandatory 3D artist rite of passage, now spinning in your browser. Zero default cubes were spared in the making of this glaze-dripping, sprinkle-loaded tribute to every Blender beginner's 17-part tutorial fever dream. Calories: 0. Polygons: responsibly sourced.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">Blender</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">glTF / GLB</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">PBR Baked</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">model-viewer</span>
+                        <div class="flex gap-2 text-xs font-semibold">
+                            <a href="https://timboslicedmg.github.io/dragon-trap/" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200">Play</a>
+                            <a href="https://github.com/TimboSliceDMG/dragon-trap" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-200">Code</a>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="./donut.html" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Open Full Viewer ↗
-                        </a>
-                        <a href="https://github.com/TimboSliceDMG/TimboSliceDMG.github.io/blob/main/donut.html" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            Code
-                        </a>
-                    </div>
-                </article>
 
-                <!-- V2 PROJECT 4: MEDIA KIT OUTPUT VIEWER -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v2" data-category="app 3d">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/25 to-amber-500/25 border border-purple-400/40 flex items-center justify-center text-2xl">
-                                🎨
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-400/15 text-sky-300 border border-sky-400/35">
-                                    V2
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/30">
-                                    Media Pipeline
-                                </span>
-                            </div>
+                    <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-4 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-white mb-1">Kaizen Garden V1</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed mb-3">First habit tracker using inline SVG, a 7-stage Bonsai, and LocalStorage persistence.</p>
                         </div>
+                        <div class="flex gap-2 text-xs font-semibold">
+                            <a href="https://timboslicedmg.github.io/kaizen-garden/" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200">Open</a>
+                            <a href="https://github.com/TimboSliceDMG/kaizen-garden" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-200">Code</a>
+                        </div>
+                    </div>
 
-                        <!-- Interactive Media Kit Output Preview Box -->
-                        <div class="mb-3">
-                            <button
-                                id="media-kit-stage-btn"
-                                type="button"
-                                aria-label="Open full-size media kit viewer"
-                                class="block relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-2.5 group cursor-pointer text-left">
-                                <img
-                                    id="media-kit-preview-img"
-                                    src="./assets/media-kit/kaizen-youtube-hero.png"
-                                    alt="Kaizen Garden V2 YouTube Hero media kit output"
-                                    class="w-full h-full object-contain bg-[#0b1020] transition-transform duration-300 group-hover:scale-[1.03]" />
-                                <span id="media-kit-preview-badge"
-                                      class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700/70 text-[10px] font-medium text-amber-200">
-                                    YouTube Hero (16:9) · Click to Expand
-                                </span>
+                    <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-4 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-white mb-1">Bethlehem Wing Tracker V1</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed mb-3">Early local guide prototype before the Supabase Postgres and Leaflet rebuild.</p>
+                        </div>
+                        <div class="flex gap-2 text-xs font-semibold">
+                            <a href="https://github.com/TimboSliceDMG/bethlehem-wing-tracker-v2" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-200">V2 Code</a>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-4 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-white mb-1">Simple Donut 3D</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed mb-3">Early Blender donut export running in a standalone browser viewer.</p>
+                        </div>
+                        <div class="flex gap-2 text-xs font-semibold">
+                            <a href="./donut.html" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200">Open Viewer</a>
+                            <a href="https://github.com/TimboSliceDMG/TimboSliceDMG.github.io/blob/main/donut.html" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-200">Code</a>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-4 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-white mb-1">Low-Poly Props Pack V1</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed mb-3">First batch of Blender low-poly props before moving to headless Draco compression.</p>
+                        </div>
+                        <div class="flex gap-2 text-xs font-semibold">
+                            <a href="https://timboslicedmg.github.io/low-poly-props-pack/" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200">Open Viewer</a>
+                            <a href="https://github.com/TimboSliceDMG/low-poly-props-pack" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-200">Code</a>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-4 flex flex-col justify-between sm:col-span-2 lg:col-span-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <div>
+                                <h3 class="text-sm font-bold text-white mb-1">Media Kit Output Viewer (Kaizen Garden V2)</h3>
+                                <p class="text-xs text-slate-400 leading-relaxed">Sample promo outputs generated from OBS captures and browser screenshots: YouTube hero, Twitch screen, Instagram post, and 2x Retina 3D stills.</p>
+                            </div>
+                            <button id="media-kit-open-btn" type="button"
+                                    class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-semibold transition-colors cursor-pointer shrink-0">
+                                Open Gallery (5 Assets)
                             </button>
-
-                            <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Media Kit Assets">
-                                <button type="button" class="mk-tab-btn px-2 py-1 rounded-md text-[10px] font-semibold border border-amber-400/60 bg-amber-400/20 text-amber-200 transition-colors cursor-pointer" data-mk-idx="0">YouTube</button>
-                                <button type="button" class="mk-tab-btn px-2 py-1 rounded-md text-[10px] font-semibold border border-slate-700 bg-slate-900/90 text-slate-300 hover:border-slate-500 transition-colors cursor-pointer" data-mk-idx="1">Twitch</button>
-                                <button type="button" class="mk-tab-btn px-2 py-1 rounded-md text-[10px] font-semibold border border-slate-700 bg-slate-900/90 text-slate-300 hover:border-slate-500 transition-colors cursor-pointer" data-mk-idx="2">Instagram</button>
-                                <button type="button" class="mk-tab-btn px-2 py-1 rounded-md text-[10px] font-semibold border border-slate-700 bg-slate-900/90 text-slate-300 hover:border-slate-500 transition-colors cursor-pointer" data-mk-idx="3">Night 3D</button>
-                                <button type="button" class="mk-tab-btn px-2 py-1 rounded-md text-[10px] font-semibold border border-slate-700 bg-slate-900/90 text-slate-300 hover:border-slate-500 transition-colors cursor-pointer" data-mk-idx="4">Day 3D</button>
-                            </div>
-                        </div>
-
-                        <h3 class="text-xl font-bold text-white mb-2">Media Kit Output Viewer</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            A gallery of automated OBS and headless browser captures turned into Canva promo graphics: YouTube thumbnails, Twitch stream screens, and vertical social posts.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-purple-200 text-[11px] font-medium">OBS Studio</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-amber-200/90 text-[11px] font-medium">Canva MCP</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Headless Chrome</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-200 text-[11px] font-medium">Kaizen Garden Kit</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <button id="media-kit-open-btn" type="button"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors cursor-pointer">
-                            Open Full Gallery ↗
-                        </button>
-                        <a href="https://timboslicedmg.github.io/kaizen-garden-v2/" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            Live App
-                        </a>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- ==================== V1 PROJECTS (ARCHIVE / EARLY BUILDS) ==================== -->
-        <section id="v1-projects" class="project-section scroll-mt-24">
-            <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
-                <div>
-                    <div class="flex items-center gap-2.5 mb-1.5">
-                        <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-slate-800 text-slate-300 border border-slate-700">
-                            V1
-                        </span>
-                        <h2 class="text-2xl font-bold text-white">Original prototypes</h2>
-                    </div>
-                    <p class="text-slate-400 text-sm">
-                        Where these projects started: vanilla HTML5 Canvas, inline SVG, and plain JavaScript.
-                    </p>
                 </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                <!-- V1 PROJECT 1: DRAGON TRAP -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v1" data-category="game">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl">
-                                🐉
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600/70">
-                                    V1
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                                    Browser Game
-                                </span>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Dragon Trap V1</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            A 2D top-down dark-fantasy block-pushing game with 5 chambers, live BFS territory tracking, elemental dragon attacks, power-ups, and 3-star ratings.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">HTML5 Canvas</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">JavaScript</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Web Audio</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="https://timboslicedmg.github.io/dragon-trap/" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Play Live ↗
-                        </a>
-                        <a href="https://github.com/TimboSliceDMG/dragon-trap" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            Code
-                        </a>
-                    </div>
-                </article>
-
-                <!-- V1 PROJECT 2: BETHLEHEM WING TRACKER -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v1" data-category="app">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-rose-500/20 border border-orange-400/30 flex items-center justify-center text-2xl">
-                                🍗
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600/70">
-                                    V1
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                                    Web App
-                                </span>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Bethlehem Wing Tracker</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            A local directory and tracker for finding, comparing, and keeping up with the best wing spots and specials around Bethlehem, PA.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Netlify Functions</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Web App</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Local Guide</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="https://bethlehem-wing-tracker.netlify.app" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Launch V1 ↗
-                        </a>
-                        <a href="https://github.com/TimboSliceDMG/bethlehem-wing-tracker-v2" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            V2 Code
-                        </a>
-                    </div>
-                </article>
-
-                <!-- V1 PROJECT 3: KAIZEN GARDEN HABIT TRACKER (V1) -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v1" data-category="app">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-400/30 flex items-center justify-center text-2xl">
-                                🌿
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600/70">
-                                    V1
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                                    Web App
-                                </span>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Kaizen Garden V1</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            The original habit tracker with an inline SVG Zen courtyard, a 7-stage Bonsai, unlockable relics, a 10-minute Spark timer, and 30-day heatmaps.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Inline SVG</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">JavaScript</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">LocalStorage</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="https://timboslicedmg.github.io/kaizen-garden/" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Launch App ↗
-                        </a>
-                        <a href="https://github.com/TimboSliceDMG/kaizen-garden" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            Code
-                        </a>
-                    </div>
-                </article>
-
-                <!-- V1 PROJECT 4: LOW-POLY PROPS PACK (LIVE 3D PREVIEW) -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-version="v1" data-category="3d">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-sky-500/20 border border-violet-400/30 flex items-center justify-center text-2xl">
-                                🧊
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600/70">
-                                    V1
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
-                                    3D Assets
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Live Interactive 3D Preview Box -->
-                        <div class="relative h-44 w-full rounded-xl overflow-hidden border border-slate-700/60 bg-gradient-to-b from-slate-900 to-slate-950 mb-4">
-                            <model-viewer
-                                id="lowpoly-card-preview"
-                                class="card-viewer"
-                                auto-rotate
-                                rotation-per-second="30deg"
-                                camera-controls
-                                disable-zoom
-                                shadow-intensity="1"
-                                exposure="1.0"
-                                environment-image="neutral"
-                                alt="Interactive spinning preview of Low-Poly Props Pack">
-                            </model-viewer>
-                            <span id="lowpoly-preview-badge"
-                                  class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700/70 text-[10px] font-medium text-slate-300">
-                                Loading 3D...
-                            </span>
-                        </div>
-
-                        <h3 class="text-xl font-bold text-white mb-2">Low-Poly Props Pack</h3>
-                        <p class="text-slate-300/90 text-sm leading-relaxed mb-4">
-                            My first batch of Blender low-poly props in the browser. Orbit, zoom, and inspect each glTF model live.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Blender</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">glTF / GLB</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">model-viewer</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="https://timboslicedmg.github.io/low-poly-props-pack/" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Open Full Viewer ↗
-                        </a>
-                        <a href="https://github.com/TimboSliceDMG/low-poly-props-pack" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            Code
-                        </a>
-                    </div>
-                </article>
-
-                <!-- V1 PROJECT 5: DRAGON TRAP LOFI SYNTHWAVE SOUNDTRACK (MP3 PLAYER) -->
-                <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between md:col-span-2" data-version="v1" data-category="audio game">
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/25 via-fuchsia-500/20 to-amber-500/25 border border-violet-400/40 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(139,92,246,0.25)]">
-                                    🎧
-                                </div>
-                                <div>
-                                    <h3 class="text-xl font-bold text-white leading-tight">Dragon Trap - Lofi Synthwave OST</h3>
-                                    <p class="text-slate-400 text-xs mt-0.5">Original 7-track procedural Web Audio soundtrack composed for Dragon Trap</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600/70">
-                                    V1
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/35">
-                                    Game OST Player
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- MP3 Player Deck + Track List -->
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-5">
-                            <!-- Left: MP3 Player Deck -->
-                            <div class="lg:col-span-6 rounded-xl bg-gradient-to-b from-[#0d1222] to-[#080b14] border border-violet-500/30 p-4 flex flex-col justify-between shadow-inner">
-                                <!-- LCD Display -->
-                                <div class="rounded-lg bg-[#050811] border border-slate-800/90 p-3 mb-3">
-                                    <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-violet-300/80 mb-1">
-                                        <span id="ost-track-index">TRACK 01 / 07</span>
-                                        <span id="ost-status-badge" class="px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400">READY</span>
-                                    </div>
-                                    <div id="ost-now-title" class="text-base font-bold text-white truncate">Neon Citadel</div>
-                                    <div class="flex items-center justify-between text-xs text-slate-400 mt-0.5">
-                                        <span id="ost-now-subtitle" class="truncate">Title Theme</span>
-                                        <span id="ost-now-bpm" class="font-mono text-[11px] text-amber-300/90 shrink-0 ml-2">84 BPM</span>
-                                    </div>
-
-                                    <!-- Live Equalizer Bars -->
-                                    <div id="ost-visualizer" class="flex items-end justify-between gap-1 h-10 mt-3 px-1">
-                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 18%"></span>
-                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 28%"></span>
-                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 20%"></span>
-                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 36%"></span>
-                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 24%"></span>
-                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 44%"></span>
-                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 30%"></span>
-                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 22%"></span>
-                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 38%"></span>
-                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 26%"></span>
-                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 32%"></span>
-                                        <span class="ost-eq-bar flex-1 rounded-t bg-gradient-to-t from-violet-600 via-fuchsia-400 to-amber-300" style="height: 18%"></span>
-                                    </div>
-
-                                    <!-- Loop Progress Bar -->
-                                    <div class="mt-2.5">
-                                        <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                                            <div id="ost-progress-fill" class="h-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-amber-300 transition-all duration-150" style="width: 0%"></div>
-                                        </div>
-                                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-500 mt-1">
-                                            <span id="ost-elapsed">0:00</span>
-                                            <span id="ost-bar-readout">BAR 1 / 4 · LOOP</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Transport Controls -->
-                                <div class="flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-1.5">
-                                        <button id="ost-prev-btn" type="button" title="Previous Track"
-                                                class="w-9 h-9 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center text-sm transition-colors cursor-pointer">
-                                            ⏮
-                                        </button>
-                                        <button id="ost-play-btn" type="button" title="Play / Pause"
-                                                class="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-400 via-fuchsia-500 to-amber-400 hover:brightness-110 text-slate-950 font-extrabold flex items-center justify-center text-base shadow-[0_0_18px_rgba(167,139,250,0.4)] transition-all cursor-pointer">
-                                            ▶
-                                        </button>
-                                        <button id="ost-next-btn" type="button" title="Next Track"
-                                                class="w-9 h-9 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center text-sm transition-colors cursor-pointer">
-                                            ⏭
-                                        </button>
-                                        <button id="ost-loop-btn" type="button" title="Toggle Loop Track vs Auto-Advance"
-                                                class="px-2.5 h-9 rounded-lg bg-violet-500/20 border border-violet-400/50 text-violet-200 text-[11px] font-semibold transition-colors cursor-pointer">
-                                            🔁 Loop
-                                        </button>
-                                    </div>
-
-                                    <!-- Volume -->
-                                    <div class="flex items-center gap-1.5">
-                                        <button id="ost-mute-btn" type="button" title="Mute / Unmute"
-                                                class="text-sm text-slate-300 hover:text-amber-300 transition-colors cursor-pointer">
-                                            🔊
-                                        </button>
-                                        <input id="ost-volume" type="range" min="0" max="100" value="78"
-                                               aria-label="Soundtrack volume"
-                                               class="ost-volume w-16 sm:w-20 h-1.5 cursor-pointer" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Right: Clickable 7-Track Playlist -->
-                            <div class="lg:col-span-6 rounded-xl bg-[#090d18]/90 border border-slate-800/90 p-2.5 flex flex-col">
-                                <div class="flex items-center justify-between px-2 pb-2 mb-1.5 border-b border-slate-800/80">
-                                    <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Tracklist</span>
-                                    <span class="text-[10px] font-mono text-violet-300/80">7 SYNTHWAVE TRACKS</span>
-                                </div>
-                                <div id="ost-tracklist" class="flex flex-col gap-1 max-h-56 overflow-y-auto pr-0.5"></div>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap gap-1.5 mb-4">
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-violet-200 text-[11px] font-medium">Web Audio API</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Procedural Synth</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Lofi Synthwave</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-medium">Zero External MP3s</span>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800/80">
-                        <a href="https://timboslicedmg.github.io/dragon-trap-v3/" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                            Play Dragon Trap V3 ↗
-                        </a>
-                        <a href="https://github.com/TimboSliceDMG/dragon-trap-v3/blob/main/src/hooks/useSoundEngine.ts" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
-                            Synth Code
-                        </a>
-                    </div>
-                </article>
-
-                <!-- ADD NEW V1 PROJECT CARD HERE if needed -->
-
-            </div>
+            </details>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+    <footer class="border-t border-slate-800/80 py-6 text-xs text-slate-400">
         <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>© <span id="year"></span> TimboMakes • Creative Technologist &amp; Rapid Prototyping</span>
-            <span>Built by TimboMakes • Hosted on GitHub Pages</span>
+            <span>&copy; <span id="year"></span> TimboMakes | Creative Technologist &amp; Rapid Prototyping</span>
+            <a id="footer-contact-link" href="#contact-fallback" class="text-amber-300 hover:text-amber-200 font-medium transition-colors">
+                TimboMakes [at] proton.me
+            </a>
         </div>
     </footer>
-
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // Version & category filter buttons
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const sections = document.querySelectorAll('.project-section');
-        const archiveDivider = document.getElementById('archive-divider');
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                const filter = btn.dataset.filter;
-
-                let featuredVisible = false;
-                let archiveVisible = false;
-
-                sections.forEach(section => {
-                    const cards = section.querySelectorAll('.project-card');
-                    let visibleCount = 0;
-
-                    cards.forEach(card => {
-                        const version = card.dataset.version || '';
-                        const categories = (card.dataset.category || '').split(/\s+/);
-                        const isPlaceholder = categories.includes('placeholder');
-
-                        let show = false;
-                        if (filter === 'all') {
-                            show = true;
-                        } else if (filter === 'featured') {
-                            show = card.dataset.featured === 'true';
-                        } else if (filter === 'v3' || filter === 'v2' || filter === 'v1') {
-                            show = version === filter && card.dataset.featured !== 'true';
-                        } else {
-                            show = !isPlaceholder && categories.includes(filter);
-                        }
-
-                        card.style.display = show ? 'flex' : 'none';
-                        if (show) visibleCount++;
-                    });
-
-                    const isVisible = visibleCount > 0;
-                    section.style.display = isVisible ? 'block' : 'none';
-                    if (isVisible) {
-                        if (section.id === 'featured-projects') featuredVisible = true;
-                        else archiveVisible = true;
-                    }
-                });
-
-                if (archiveDivider) {
-                    archiveDivider.style.display = (featuredVisible && archiveVisible) ? 'flex' : 'none';
-                }
-            });
-        });
-
-        // Auto-load the first model from your Low-Poly Props Pack repo into the card preview
-        // Tip: To pin a specific model instead, replace the fetch below with:
-        // previewViewer.src = `${LOWPOLY_BASE}/assets/your-favorite-model.glb`;
-        const LOWPOLY_BASE = 'https://timboslicedmg.github.io/low-poly-props-pack';
-        const previewViewer = document.getElementById('lowpoly-card-preview');
-        const previewBadge = document.getElementById('lowpoly-preview-badge');
-
-        async function loadLowPolyCardPreview() {
-            if (!previewViewer) return;
-            try {
-                const res = await fetch(`${LOWPOLY_BASE}/models.json`, { cache: 'no-store' });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const models = await res.json();
-                const first = Array.isArray(models) ? models[0] : null;
-                const file = typeof first === 'string' ? first : first?.file;
-                if (!file) throw new Error('No models listed');
-
-                previewViewer.src = `${LOWPOLY_BASE}/assets/${encodeURIComponent(file)}`;
-                previewViewer.addEventListener('load', () => {
-                    if (previewBadge) previewBadge.textContent = 'Drag to spin';
-                }, { once: true });
-                previewViewer.addEventListener('error', () => {
-                    if (previewBadge) previewBadge.textContent = 'Preview unavailable';
-                }, { once: true });
-            } catch {
-                if (previewBadge) previewBadge.textContent = 'Open 3D viewer ↗';
-            }
-        }
-
-        loadLowPolyCardPreview();
-
-        // Status badge for V2 Simple Donut 3D card preview
-        const donutPreview = document.getElementById('donut-card-preview');
-        const donutBadge = document.getElementById('donut-preview-badge');
-        if (donutPreview && donutBadge) {
-            donutPreview.addEventListener('load', () => {
-                donutBadge.textContent = 'Drag to spin';
-            }, { once: true });
-            donutPreview.addEventListener('error', () => {
-                donutBadge.textContent = 'Preview unavailable';
-            }, { once: true });
-        }
-
-        // ==================== DRAGON TRAP LOFI SYNTHWAVE OST MP3 PLAYER ====================
-        (() => {
-            const OST_TRACKS = [
-                {
-                    key: 'title',
-                    title: 'Neon Citadel',
-                    subtitle: 'Title Theme · D Minor',
-                    bpm: 84,
-                    stepMs: 178,
-                    padType: 'sawtooth',
-                    bassType: 'triangle',
-                    leadType: 'triangle',
-                    padCutoff: 880,
-                    bassCutoff: 340,
-                    leadCutoff: 1550,
-                    swing: 0.02,
-                    bass: [73.42, null, 73.42, null, null, 87.31, null, null, 65.41, null, 65.41, null, 58.27, null, 65.41, null],
-                    lead: [293.66, null, 349.23, null, 440.0, null, 523.25, null, 440.0, null, 392.0, null, 349.23, null, 329.63, null],
-                    chords: [
-                        [146.83, 174.61, 220.0, 261.63],
-                        [116.54, 146.83, 174.61, 220.0],
-                        [130.81, 164.81, 196.0, 246.94],
-                        [110.0, 130.81, 164.81, 196.0],
-                    ],
-                    kickSteps: [0, 6, 8, 14],
-                    snareSteps: [4, 12],
-                    hatSteps: [0, 2, 4, 6, 8, 10, 12, 14],
-                },
-                {
-                    key: 'level_0',
-                    title: 'Rainy Courtyard',
-                    subtitle: 'Chamber 1 · Lofi · F Minor',
-                    bpm: 80,
-                    stepMs: 187,
-                    padType: 'triangle',
-                    bassType: 'sine',
-                    leadType: 'sine',
-                    padCutoff: 760,
-                    bassCutoff: 240,
-                    leadCutoff: 1150,
-                    swing: 0.026,
-                    bass: [43.65, null, null, null, null, null, 43.65, null, 51.91, null, null, null, null, 58.27, null, null],
-                    lead: [null, null, 349.23, null, null, 415.3, null, 466.16, null, null, 523.25, null, 466.16, null, null, 349.23],
-                    chords: [
-                        [174.61, 207.65, 261.63, 311.13],
-                        [138.59, 174.61, 207.65, 261.63],
-                        [116.54, 138.59, 174.61, 207.65],
-                        [130.81, 164.81, 196.0, 233.08],
-                    ],
-                    kickSteps: [0, 7, 10],
-                    snareSteps: [4, 12],
-                    hatSteps: [0, 2, 4, 6, 8, 10, 12, 14],
-                },
-                {
-                    key: 'level_1',
-                    title: 'Obsidian Midnight',
-                    subtitle: 'Chamber 2 · Dark Synth · C Minor',
-                    bpm: 92,
-                    stepMs: 163,
-                    padType: 'sawtooth',
-                    bassType: 'sawtooth',
-                    leadType: 'triangle',
-                    padCutoff: 640,
-                    bassCutoff: 420,
-                    leadCutoff: 1300,
-                    swing: 0.015,
-                    bass: [65.41, null, 65.41, 77.78, null, 65.41, null, null, 51.91, null, 51.91, 58.27, null, 65.41, null, 58.27],
-                    lead: [261.63, null, 311.13, null, 392.0, null, 349.23, null, 311.13, null, 293.66, null, 261.63, null, 233.08, null],
-                    chords: [
-                        [130.81, 155.56, 196.0, 233.08],
-                        [103.83, 130.81, 155.56, 196.0],
-                        [116.54, 146.83, 174.61, 207.65],
-                        [98.0, 123.47, 146.83, 174.61],
-                    ],
-                    kickSteps: [0, 3, 8, 10],
-                    snareSteps: [4, 12],
-                    hatSteps: [0, 2, 4, 6, 8, 10, 12, 14, 15],
-                },
-                {
-                    key: 'level_2',
-                    title: 'Twin Mirage',
-                    subtitle: 'Chamber 3 · Groove · G Minor',
-                    bpm: 98,
-                    stepMs: 153,
-                    padType: 'sawtooth',
-                    bassType: 'triangle',
-                    leadType: 'square',
-                    padCutoff: 950,
-                    bassCutoff: 500,
-                    leadCutoff: 1650,
-                    swing: 0.012,
-                    bass: [49.0, 98.0, null, 49.0, null, 58.27, 98.0, null, 65.41, null, 65.41, null, 73.42, null, 58.27, null],
-                    lead: [392.0, null, 466.16, 523.25, null, 466.16, 392.0, null, 349.23, null, 392.0, 466.16, null, 349.23, 293.66, null],
-                    chords: [
-                        [196.0, 233.08, 293.66, 349.23],
-                        [155.56, 196.0, 233.08, 293.66],
-                        [130.81, 155.56, 196.0, 233.08],
-                        [146.83, 185.0, 220.0, 261.63],
-                    ],
-                    kickSteps: [0, 4, 8, 11, 14],
-                    snareSteps: [4, 12],
-                    hatSteps: [2, 4, 6, 10, 12, 14],
-                },
-                {
-                    key: 'level_3',
-                    title: 'Crystalline Frost',
-                    subtitle: 'Chamber 4 · Glassy · E Minor',
-                    bpm: 88,
-                    stepMs: 170,
-                    padType: 'triangle',
-                    bassType: 'sine',
-                    leadType: 'sine',
-                    padCutoff: 1200,
-                    bassCutoff: 300,
-                    leadCutoff: 2100,
-                    swing: 0.018,
-                    bass: [82.41, null, null, 82.41, null, null, 65.41, null, 73.42, null, null, 73.42, null, 61.74, null, null],
-                    lead: [659.25, null, 587.33, null, 493.88, null, 392.0, null, 440.0, null, 493.88, null, 587.33, null, 659.25, null],
-                    chords: [
-                        [164.81, 196.0, 246.94, 293.66],
-                        [130.81, 164.81, 196.0, 246.94],
-                        [146.83, 185.0, 220.0, 293.66],
-                        [123.47, 146.83, 185.0, 220.0],
-                    ],
-                    kickSteps: [0, 6, 8],
-                    snareSteps: [4, 12],
-                    hatSteps: [0, 2, 4, 6, 8, 10, 12, 14],
-                },
-                {
-                    key: 'level_4',
-                    title: 'Citadel Outrun',
-                    subtitle: 'Chamber 5 · Boss · A Minor',
-                    bpm: 112,
-                    stepMs: 134,
-                    padType: 'sawtooth',
-                    bassType: 'sawtooth',
-                    leadType: 'square',
-                    padCutoff: 1500,
-                    bassCutoff: 780,
-                    leadCutoff: 2300,
-                    swing: 0,
-                    bass: [55.0, 110.0, 55.0, 110.0, 43.65, 87.31, 43.65, 87.31, 65.41, 130.81, 65.41, 130.81, 49.0, 98.0, 49.0, 98.0],
-                    lead: [440.0, null, 523.25, null, 659.25, 587.33, 523.25, null, 587.33, null, 659.25, null, 783.99, 659.25, 523.25, 493.88],
-                    chords: [
-                        [220.0, 261.63, 329.63],
-                        [174.61, 220.0, 261.63],
-                        [130.81, 164.81, 196.0],
-                        [196.0, 246.94, 293.66],
-                    ],
-                    kickSteps: [0, 4, 8, 12],
-                    snareSteps: [4, 12],
-                    hatSteps: [2, 6, 10, 14, 15],
-                },
-                {
-                    key: 'level_5',
-                    title: 'Astral Courtyard',
-                    subtitle: 'Secret Chamber · F# Minor',
-                    bpm: 106,
-                    isSecret: true,
-                    stepMs: 141,
-                    padType: 'triangle',
-                    bassType: 'sawtooth',
-                    leadType: 'triangle',
-                    padCutoff: 1450,
-                    bassCutoff: 620,
-                    leadCutoff: 2400,
-                    swing: 0.01,
-                    bass: [92.5, null, 92.5, 110.0, null, 92.5, 123.47, null, 73.42, null, 73.42, 82.41, null, 82.41, 92.5, null],
-                    lead: [369.99, null, 440.0, 554.37, null, 493.88, 440.0, null, 554.37, null, 659.25, 587.33, null, 493.88, 440.0, null],
-                    chords: [
-                        [185.0, 220.0, 277.18, 329.63],
-                        [146.83, 185.0, 220.0, 277.18],
-                        [164.81, 207.65, 246.94, 329.63],
-                        [138.59, 164.81, 207.65, 246.94],
-                    ],
-                    kickSteps: [0, 4, 7, 10, 12],
-                    snareSteps: [4, 12],
-                    hatSteps: [0, 2, 4, 6, 8, 10, 12, 14, 15],
-                },
-            ];
-
-            const elTracklist = document.getElementById('ost-tracklist');
-            const elIndex = document.getElementById('ost-track-index');
-            const elStatus = document.getElementById('ost-status-badge');
-            const elTitle = document.getElementById('ost-now-title');
-            const elSub = document.getElementById('ost-now-subtitle');
-            const elBpm = document.getElementById('ost-now-bpm');
-            const elProgress = document.getElementById('ost-progress-fill');
-            const elElapsed = document.getElementById('ost-elapsed');
-            const elBarReadout = document.getElementById('ost-bar-readout');
-            const elPlayBtn = document.getElementById('ost-play-btn');
-            const elPrevBtn = document.getElementById('ost-prev-btn');
-            const elNextBtn = document.getElementById('ost-next-btn');
-            const elLoopBtn = document.getElementById('ost-loop-btn');
-            const elMuteBtn = document.getElementById('ost-mute-btn');
-            const elVolume = document.getElementById('ost-volume');
-            const eqBars = Array.from(document.querySelectorAll('#ost-visualizer .ost-eq-bar'));
-
-            if (!elTracklist || !elPlayBtn) return;
-
-            let ctx = null;
-            let masterGain = null;
-            let noiseBuffer = null;
-            let currentIdx = 0;
-            let isPlaying = false;
-            let isMuted = false;
-            let volume = 0.78;
-            let loopSingle = true;
-            let timerId = null;
-            let stepIdx = 0;
-            let elapsedSec = 0;
-            let elapsedTimerId = null;
-
-            function ensureAudio() {
-                if (!ctx) {
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    if (!AudioCtx) return false;
-                    ctx = new AudioCtx();
-                    masterGain = ctx.createGain();
-                    masterGain.gain.value = isMuted ? 0 : volume;
-                    masterGain.connect(ctx.destination);
-
-                    const len = ctx.sampleRate;
-                    noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
-                    const data = noiseBuffer.getChannelData(0);
-                    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-                }
-                if (ctx.state === 'suspended') {
-                    ctx.resume();
-                }
-                return true;
-            }
-
-            function playPadChordNote(freq, startTime, duration, type, cutoff, detuneCents, vol) {
-                if (!ctx || !masterGain) return;
-                const osc = ctx.createOscillator();
-                const filter = ctx.createBiquadFilter();
-                const gain = ctx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, startTime);
-                osc.detune.setValueAtTime(detuneCents, startTime);
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(cutoff * 0.75, startTime);
-                filter.frequency.linearRampToValueAtTime(cutoff, startTime + duration * 0.35);
-                filter.frequency.exponentialRampToValueAtTime(Math.max(260, cutoff * 0.45), startTime + duration);
-                gain.gain.setValueAtTime(0.0001, startTime);
-                gain.gain.linearRampToValueAtTime(vol, startTime + 0.06);
-                gain.gain.exponentialRampToValueAtTime(0.0006, startTime + duration);
-                osc.connect(filter);
-                filter.connect(gain);
-                gain.connect(masterGain);
-                osc.start(startTime);
-                osc.stop(startTime + duration + 0.04);
-            }
-
-            function playFilteredSynth(freq, startTime, duration, type, cutoff, vol) {
-                if (!ctx || !masterGain) return;
-                const osc = ctx.createOscillator();
-                const filter = ctx.createBiquadFilter();
-                const gain = ctx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, startTime);
-                osc.detune.setValueAtTime((Math.random() - 0.5) * 6, startTime);
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(cutoff, startTime);
-                filter.frequency.exponentialRampToValueAtTime(Math.max(180, cutoff * 0.42), startTime + duration);
-                gain.gain.setValueAtTime(0.001, startTime);
-                gain.gain.linearRampToValueAtTime(vol, startTime + 0.012);
-                gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
-                osc.connect(filter);
-                filter.connect(gain);
-                gain.connect(masterGain);
-                osc.start(startTime);
-                osc.stop(startTime + duration + 0.02);
-            }
-
-            function playKick(startTime, vol, startHz) {
-                if (!ctx || !masterGain) return;
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(startHz, startTime);
-                osc.frequency.exponentialRampToValueAtTime(38, startTime + 0.12);
-                gain.gain.setValueAtTime(vol, startTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.18);
-                osc.connect(gain);
-                gain.connect(masterGain);
-                osc.start(startTime);
-                osc.stop(startTime + 0.2);
-            }
-
-            function playSnare(startTime, vol, duration) {
-                if (!ctx || !masterGain || !noiseBuffer) return;
-                const src = ctx.createBufferSource();
-                src.buffer = noiseBuffer;
-                const filter = ctx.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.setValueAtTime(1450, startTime);
-                filter.Q.value = 0.78;
-                const gain = ctx.createGain();
-                gain.gain.setValueAtTime(vol, startTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
-                src.connect(filter);
-                filter.connect(gain);
-                gain.connect(masterGain);
-                src.start(startTime);
-                src.stop(startTime + duration + 0.02);
-            }
-
-            function playHiHat(startTime, vol) {
-                if (!ctx || !masterGain || !noiseBuffer) return;
-                const src = ctx.createBufferSource();
-                src.buffer = noiseBuffer;
-                const filter = ctx.createBiquadFilter();
-                filter.type = 'highpass';
-                filter.frequency.setValueAtTime(6400, startTime);
-                const gain = ctx.createGain();
-                gain.gain.setValueAtTime(vol, startTime);
-                gain.gain.exponentialRampToValueAtTime(0.0008, startTime + 0.045);
-                src.connect(filter);
-                filter.connect(gain);
-                gain.connect(masterGain);
-                src.start(startTime);
-                src.stop(startTime + 0.05);
-            }
-
-            function formatClock(sec) {
-                const m = Math.floor(sec / 60);
-                const s = sec % 60;
-                return `${m}:${String(s).padStart(2, '0')}`;
-            }
-
-            function animateVisualizer(hasKick, hasSnare, hasLead) {
-                eqBars.forEach((bar, i) => {
-                    const base = 18 + Math.random() * 28;
-                    const kickBoost = hasKick && i < 4 ? 38 : 0;
-                    const snareBoost = hasSnare && i >= 4 && i < 8 ? 34 : 0;
-                    const leadBoost = hasLead && i >= 7 ? 32 : 0;
-                    const pct = Math.min(100, Math.round(base + kickBoost + snareBoost + leadBoost));
-                    bar.style.height = `${pct}%`;
-                });
-            }
-
-            function resetVisualizer() {
-                const idle = [18, 28, 20, 36, 24, 44, 30, 22, 38, 26, 32, 18];
-                eqBars.forEach((bar, i) => {
-                    bar.style.height = `${idle[i % idle.length]}%`;
-                });
-            }
-
-            function tick() {
-                if (!isPlaying || !ctx || ctx.state !== 'running') return;
-                const pattern = OST_TRACKS[currentIdx];
-                const step = stepIdx % 16;
-                const bar = Math.floor(stepIdx / 16) % pattern.chords.length;
-                const now = ctx.currentTime;
-
-                if (step === 0) {
-                    const chord = pattern.chords[bar];
-                    const dur = (pattern.stepMs * 15) / 1000;
-                    chord.forEach((freq, idx) => {
-                        playPadChordNote(freq, now + idx * 0.016, dur, pattern.padType, pattern.padCutoff, idx % 2 === 0 ? -6 : 6, 0.024);
-                    });
-                }
-
-                const bassFreq = pattern.bass[step];
-                if (bassFreq) {
-                    playFilteredSynth(
-                        bassFreq,
-                        now,
-                        (pattern.stepMs * (pattern.swing === 0 ? 0.95 : 1.9)) / 1000,
-                        pattern.bassType,
-                        pattern.bassCutoff,
-                        0.085
-                    );
-                }
-
-                let hasLead = false;
-                if (bar !== 0 || step >= 8) {
-                    const leadFreq = pattern.lead[step];
-                    if (leadFreq) {
-                        hasLead = true;
-                        const swing = step % 2 === 1 ? pattern.swing : 0;
-                        playFilteredSynth(
-                            leadFreq,
-                            now + swing,
-                            (pattern.stepMs * 2.0) / 1000,
-                            pattern.leadType,
-                            pattern.leadCutoff,
-                            pattern.leadType === 'square' ? 0.028 : 0.04
-                        );
-                    }
-                }
-
-                const hasKick = pattern.kickSteps.includes(step);
-                const hasSnare = pattern.snareSteps.includes(step);
-                if (hasKick) playKick(now, pattern.swing === 0 ? 0.19 : 0.14, pattern.swing === 0 ? 145 : 112);
-                if (hasSnare) playSnare(now, pattern.swing === 0 ? 0.1 : 0.065, pattern.swing === 0 ? 0.22 : 0.12);
-                if (pattern.hatSteps.includes(step)) {
-                    const swingOffset = step % 2 === 1 ? pattern.swing : 0;
-                    playHiHat(now + swingOffset, step % 4 === 2 ? 0.024 : 0.015);
-                }
-
-                const cycleSteps = pattern.chords.length * 16;
-                const pct = ((stepIdx % cycleSteps) + 1) / cycleSteps * 100;
-                elProgress.style.width = `${pct.toFixed(1)}%`;
-                elBarReadout.textContent = `BAR ${bar + 1} / ${pattern.chords.length} · ${loopSingle ? 'LOOP' : 'ALBUM'}`;
-                animateVisualizer(hasKick, hasSnare, hasLead);
-
-                stepIdx++;
-
-                // In Album mode, auto-advance to the next track after 2 full 4-bar loops (128 steps)
-                if (!loopSingle && stepIdx >= cycleSteps * 2) {
-                    selectTrack((currentIdx + 1) % OST_TRACKS.length, true);
-                }
-            }
-
-            function stopTimers() {
-                if (timerId !== null) {
-                    clearInterval(timerId);
-                    timerId = null;
-                }
-                if (elapsedTimerId !== null) {
-                    clearInterval(elapsedTimerId);
-                    elapsedTimerId = null;
-                }
-            }
-
-            function startPlayback() {
-                if (!ensureAudio()) return;
-                stopTimers();
-                isPlaying = true;
-                const pattern = OST_TRACKS[currentIdx];
-                tick();
-                timerId = setInterval(tick, pattern.stepMs);
-                elapsedTimerId = setInterval(() => {
-                    elapsedSec++;
-                    elElapsed.textContent = formatClock(elapsedSec);
-                }, 1000);
-                updateUI();
-            }
-
-            function pausePlayback() {
-                isPlaying = false;
-                stopTimers();
-                resetVisualizer();
-                updateUI();
-            }
-
-            function selectTrack(idx, autoPlay) {
-                currentIdx = (idx + OST_TRACKS.length) % OST_TRACKS.length;
-                stepIdx = 0;
-                elapsedSec = 0;
-                elElapsed.textContent = '0:00';
-                elProgress.style.width = '0%';
-                if (autoPlay || isPlaying) {
-                    startPlayback();
-                } else {
-                    updateUI();
-                }
-            }
-
-            function updateUI() {
-                const track = OST_TRACKS[currentIdx];
-                elIndex.textContent = `TRACK ${String(currentIdx + 1).padStart(2, '0')} / ${String(OST_TRACKS.length).padStart(2, '0')}`;
-                elTitle.textContent = track.title;
-                elSub.textContent = track.subtitle;
-                elBpm.textContent = `${track.bpm} BPM`;
-                elPlayBtn.textContent = isPlaying ? '⏸' : '▶';
-                elStatus.textContent = isPlaying ? 'PLAYING' : 'PAUSED';
-                elStatus.className = isPlaying
-                    ? 'px-1.5 py-0.5 rounded bg-violet-500/25 text-violet-200 border border-violet-400/40'
-                    : 'px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400';
-
-                elLoopBtn.textContent = loopSingle ? '🔁 Loop' : '⏭ Album';
-                elLoopBtn.className = loopSingle
-                    ? 'px-2.5 h-9 rounded-lg bg-violet-500/20 border border-violet-400/50 text-violet-200 text-[11px] font-semibold transition-colors cursor-pointer'
-                    : 'px-2.5 h-9 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-200 text-[11px] font-semibold transition-colors cursor-pointer';
-
-                elMuteBtn.textContent = isMuted || volume === 0 ? '🔇' : '🔊';
-
-                const buttons = elTracklist.querySelectorAll('.ost-track-btn');
-                buttons.forEach((btn, i) => {
-                    const active = i === currentIdx;
-                    btn.classList.toggle('active', active);
-                    const icon = btn.querySelector('.ost-row-icon');
-                    if (icon) {
-                        icon.textContent = active && isPlaying ? '❚❚' : '▶';
-                        icon.className = active
-                            ? 'ost-row-icon text-xs text-violet-300 font-bold shrink-0'
-                            : 'ost-row-icon text-[11px] text-slate-500 shrink-0';
-                    }
-                });
-            }
-
-            function renderTracklist() {
-                elTracklist.innerHTML = '';
-                OST_TRACKS.forEach((track, idx) => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'ost-track-btn w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-transparent hover:bg-slate-800/75 text-left transition-colors cursor-pointer';
-                    btn.innerHTML = `
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="font-mono text-[10px] text-slate-500 w-4 shrink-0">${String(idx + 1).padStart(2, '0')}</span>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-xs font-semibold text-slate-100 truncate">${track.title}</span>
-                                    ${track.isSecret ? '<span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-400/15 border border-amber-400/40 text-amber-300 font-bold uppercase shrink-0">Secret</span>' : ''}
-                                </div>
-                                <div class="text-[10px] text-slate-400 truncate">${track.subtitle} · ${track.bpm} BPM</div>
-                            </div>
-                        </div>
-                        <span class="ost-row-icon text-[11px] text-slate-500 shrink-0">▶</span>
-                    `;
-                    btn.addEventListener('click', () => {
-                        if (idx === currentIdx && isPlaying) {
-                            pausePlayback();
-                        } else {
-                            selectTrack(idx, true);
-                        }
-                    });
-                    elTracklist.appendChild(btn);
-                });
-            }
-
-            elPlayBtn.addEventListener('click', () => {
-                if (isPlaying) pausePlayback();
-                else startPlayback();
-            });
-            elPrevBtn.addEventListener('click', () => selectTrack(currentIdx - 1, true));
-            elNextBtn.addEventListener('click', () => selectTrack(currentIdx + 1, true));
-            elLoopBtn.addEventListener('click', () => {
-                loopSingle = !loopSingle;
-                updateUI();
-            });
-            elMuteBtn.addEventListener('click', () => {
-                isMuted = !isMuted;
-                if (masterGain && ctx) {
-                    masterGain.gain.setTargetAtTime(isMuted ? 0 : volume, ctx.currentTime, 0.02);
-                }
-                updateUI();
-            });
-            elVolume.addEventListener('input', (e) => {
-                volume = Number(e.target.value) / 100;
-                if (volume > 0 && isMuted) isMuted = false;
-                if (masterGain && ctx) {
-                    masterGain.gain.setTargetAtTime(isMuted ? 0 : volume, ctx.currentTime, 0.02);
-                }
-                updateUI();
-            });
-
-            renderTracklist();
-            updateUI();
-        })();
-    </script>
 
     <!-- Media Kit Full-Screen Lightbox Modal -->
     <div id="media-kit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="mk-modal-title">
         <div class="relative w-full max-w-4xl rounded-2xl border border-slate-700/80 bg-[#0d1324] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-800">
                 <div>
-                    <h3 id="mk-modal-title" class="text-base font-bold text-white">YouTube Thumbnail &amp; Hero Card</h3>
-                    <p id="mk-modal-meta" class="text-xs text-slate-400">Kaizen Garden V2 Media Kit · 16:9 Landscape · Canva Export</p>
+                    <h3 id="mk-modal-title" class="text-base font-bold text-white">YouTube Thumbnail &amp; Hero Graphic</h3>
+                    <p id="mk-modal-meta" class="text-xs text-slate-400">Kaizen Garden V2 Media Kit (16:9 Landscape)</p>
                 </div>
                 <button id="mk-modal-close" type="button" aria-label="Close media kit viewer"
                         class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm transition-colors cursor-pointer">
-                    ✕
+                    X
                 </button>
             </div>
 
@@ -2060,17 +623,17 @@
             <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-t border-slate-800 bg-[#0b1020]">
                 <div class="flex items-center gap-2">
                     <button id="mk-prev-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors cursor-pointer">
-                        ← Prev
+                        Prev
                     </button>
                     <span id="mk-counter" class="text-xs font-mono text-slate-400 px-1">1 / 5</span>
                     <button id="mk-next-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors cursor-pointer">
-                        Next →
+                        Next
                     </button>
                 </div>
                 <div class="flex items-center gap-2">
                     <a id="mk-raw-link" href="./assets/media-kit/kaizen-youtube-hero.png" target="_blank" rel="noopener noreferrer"
                        class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-colors">
-                        Open Full PNG ↗
+                        Open Full PNG
                     </a>
                 </div>
             </div>
@@ -2078,44 +641,88 @@
     </div>
 
     <script>
+        // Footer year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Obfuscated email hydration to prevent scraper harvesting in static HTML
+        (function () {
+            const addr = ['TimboMakes', 'proton.me'].join('@');
+            const mailto = 'mailto:' + addr;
+            const navLink = document.getElementById('nav-contact-link');
+            const heroLink = document.getElementById('hero-contact-link');
+            const footerLink = document.getElementById('footer-contact-link');
+            const addressText = document.getElementById('contact-address-text');
+
+            if (navLink) navLink.href = mailto;
+            if (heroLink) {
+                heroLink.href = mailto;
+                heroLink.textContent = 'Email ' + addr;
+            }
+            if (footerLink) {
+                footerLink.href = mailto;
+                footerLink.textContent = addr;
+            }
+            if (addressText) {
+                addressText.innerHTML = '<a href="' + mailto + '" class="underline hover:text-amber-200">' + addr + '</a>';
+            }
+        })();
+
+        // Filter bar for Featured Builds and Tools & Packs
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const sections = document.querySelectorAll('.project-section');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+
+                sections.forEach(section => {
+                    const cards = section.querySelectorAll('.project-card');
+                    let visibleCount = 0;
+
+                    cards.forEach(card => {
+                        const categories = (card.dataset.category || '').split(/\s+/);
+                        const show = filter === 'all' || categories.includes(filter);
+                        card.style.display = show ? 'flex' : 'none';
+                        if (show) visibleCount++;
+                    });
+
+                    section.style.display = visibleCount > 0 ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Media Kit lightbox modal (triggered from archive)
         (function () {
             const MEDIA_KIT_ITEMS = [
                 {
-                    label: 'YouTube Hero (16:9)',
                     title: 'YouTube Thumbnail & Hero Graphic',
-                    meta: 'Kaizen Garden V2 Media Kit · 16:9 Landscape · Canva Export',
+                    meta: 'Kaizen Garden V2 Media Kit (16:9 Landscape)',
                     src: './assets/media-kit/kaizen-youtube-hero.png',
                 },
                 {
-                    label: 'Twitch Screen (16:9)',
                     title: 'Twitch "Starting Soon" Stream Screen',
-                    meta: 'Kaizen Garden V2 Media Kit · 1920x1080 Widescreen · Canva Export',
+                    meta: 'Kaizen Garden V2 Media Kit (1920x1080 Widescreen)',
                     src: './assets/media-kit/kaizen-twitch-starting-soon.png',
                 },
                 {
-                    label: 'Instagram Post (4:5)',
                     title: 'Instagram Launch Post (Day + Night)',
-                    meta: 'Kaizen Garden V2 Media Kit · 4:5 Portrait · Canva Export',
+                    meta: 'Kaizen Garden V2 Media Kit (4:5 Portrait)',
                     src: './assets/media-kit/kaizen-instagram-launch.png',
                 },
                 {
-                    label: 'Night 3D Capture',
                     title: '3D Kyoto Courtyard (Night Mode, Stage 7)',
-                    meta: '2560x1440 2x Retina Browser Capture · Source Asset',
+                    meta: '2560x1440 2x Retina Browser Capture',
                     src: './assets/media-kit/kaizen-night-clean.png',
                 },
                 {
-                    label: 'Day 3D Capture',
                     title: '3D Kyoto Courtyard (Day Mode, Stage 7)',
-                    meta: '2560x1440 2x Retina Browser Capture · Source Asset',
+                    meta: '2560x1440 2x Retina Browser Capture',
                     src: './assets/media-kit/kaizen-day-clean.png',
                 },
             ];
 
-            const previewImg = document.getElementById('media-kit-preview-img');
-            const previewBadge = document.getElementById('media-kit-preview-badge');
-            const tabBtns = document.querySelectorAll('.mk-tab-btn');
-            const stageBtn = document.getElementById('media-kit-stage-btn');
             const openBtn = document.getElementById('media-kit-open-btn');
             const modal = document.getElementById('media-kit-modal');
             const modalImg = document.getElementById('mk-modal-img');
@@ -2127,31 +734,19 @@
             const prevBtn = document.getElementById('mk-prev-btn');
             const nextBtn = document.getElementById('mk-next-btn');
 
-            if (!previewImg || !modal) return;
+            if (!openBtn || !modal) return;
 
             let activeIdx = 0;
 
             function renderItem(idx) {
                 activeIdx = (idx + MEDIA_KIT_ITEMS.length) % MEDIA_KIT_ITEMS.length;
                 const item = MEDIA_KIT_ITEMS[activeIdx];
-
-                previewImg.src = item.src;
-                previewImg.alt = item.title;
-                previewBadge.textContent = `${item.label} · Click to Expand`;
-
                 modalImg.src = item.src;
                 modalImg.alt = item.title;
                 modalTitle.textContent = item.title;
                 modalMeta.textContent = item.meta;
-                modalCounter.textContent = `${activeIdx + 1} / ${MEDIA_KIT_ITEMS.length}`;
+                modalCounter.textContent = (activeIdx + 1) + ' / ' + MEDIA_KIT_ITEMS.length;
                 modalRawLink.href = item.src;
-
-                tabBtns.forEach((btn, i) => {
-                    const isActive = i === activeIdx;
-                    btn.className = isActive
-                        ? 'mk-tab-btn px-2 py-1 rounded-md text-[10px] font-semibold border border-amber-400/60 bg-amber-400/20 text-amber-200 transition-colors cursor-pointer'
-                        : 'mk-tab-btn px-2 py-1 rounded-md text-[10px] font-semibold border border-slate-700 bg-slate-900/90 text-slate-300 hover:border-slate-500 transition-colors cursor-pointer';
-                });
             }
 
             function openModal() {
@@ -2167,14 +762,6 @@
                 document.body.style.overflow = '';
             }
 
-            tabBtns.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const idx = Number(btn.getAttribute('data-mk-idx') || 0);
-                    renderItem(idx);
-                });
-            });
-
-            stageBtn.addEventListener('click', openModal);
             openBtn.addEventListener('click', openModal);
             closeBtn.addEventListener('click', closeModal);
             prevBtn.addEventListener('click', () => renderItem(activeIdx - 1));
