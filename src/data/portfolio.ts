@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   ArchiveItem,
   FilterCategory,
   MediaKitItem,
@@ -6,7 +6,7 @@ import type {
   ProjectItem,
 } from '../types/portfolio';
 
-export const GITHUB_PROFILE_URL = 'https://github.com/TimboSliceDMG';
+export const GITHUB_PROFILE_URL = 'https://github.com/TimboMakes';
 
 export const FILTER_OPTIONS: { value: FilterCategory; label: string }[] = [
   { value: 'all', label: 'All' },
@@ -67,12 +67,12 @@ export const FEATURED_BUILDS: ProjectItem[] = [
     ],
     primaryLink: {
       label: 'Launch Live Demo',
-      href: 'https://timboslicedmg.github.io/inventory-portal-demo/',
+      href: 'https://timbomakes.github.io/inventory-portal-demo/',
       external: true,
     },
     secondaryLink: {
       label: 'Code',
-      href: 'https://github.com/TimboSliceDMG/inventory-portal-demo',
+      href: 'https://github.com/TimboMakes/inventory-portal-demo',
       external: true,
     },
   },
@@ -108,12 +108,12 @@ export const FEATURED_BUILDS: ProjectItem[] = [
     ],
     primaryLink: {
       label: 'Play 3D Game',
-      href: 'https://timboslicedmg.github.io/dragon-trap-v3/',
+      href: 'https://timbomakes.github.io/dragon-trap-v3/',
       external: true,
     },
     secondaryLink: {
       label: 'Code',
-      href: 'https://github.com/TimboSliceDMG/dragon-trap-v3',
+      href: 'https://github.com/TimboMakes/dragon-trap-v3',
       external: true,
     },
   },
@@ -148,12 +148,12 @@ export const FEATURED_BUILDS: ProjectItem[] = [
     ],
     primaryLink: {
       label: 'Launch 3D App',
-      href: 'https://timboslicedmg.github.io/kaizen-garden-v2/',
+      href: 'https://timbomakes.github.io/kaizen-garden-v2/',
       external: true,
     },
     secondaryLink: {
       label: 'Code',
-      href: 'https://github.com/TimboSliceDMG/kaizen-garden-v2',
+      href: 'https://github.com/TimboMakes/kaizen-garden-v2',
       external: true,
     },
   },
@@ -188,12 +188,12 @@ export const FEATURED_BUILDS: ProjectItem[] = [
     ],
     primaryLink: {
       label: 'Launch Live PWA',
-      href: 'https://timboslicedmg.github.io/bethlehem-wing-tracker-v2/',
+      href: 'https://timbomakes.github.io/bethlehem-wing-tracker-v2/',
       external: true,
     },
     secondaryLink: {
       label: 'Code',
-      href: 'https://github.com/TimboSliceDMG/bethlehem-wing-tracker-v2',
+      href: 'https://github.com/TimboMakes/bethlehem-wing-tracker-v2',
       external: true,
     },
   },
@@ -287,8 +287,8 @@ export const EARLY_EXPERIMENTS: ArchiveItem[] = [
     description:
       'First 3D isometric build with Blender GLB models, 3-block pushing, and 10 achievements.',
     links: [
-      { label: 'Play', href: 'https://timboslicedmg.github.io/dragon-trap-v2/', primary: true },
-      { label: 'Code', href: 'https://github.com/TimboSliceDMG/dragon-trap-v2' },
+      { label: 'Play', href: 'https://timbomakes.github.io/dragon-trap-v2/', primary: true },
+      { label: 'Code', href: 'https://github.com/TimboMakes/dragon-trap-v2' },
     ],
   },
   {
@@ -297,8 +297,8 @@ export const EARLY_EXPERIMENTS: ArchiveItem[] = [
     description:
       'Original 2D HTML5 Canvas block-pushing game with 5 chambers and live BFS tracking.',
     links: [
-      { label: 'Play', href: 'https://timboslicedmg.github.io/dragon-trap/', primary: true },
-      { label: 'Code', href: 'https://github.com/TimboSliceDMG/dragon-trap' },
+      { label: 'Play', href: 'https://timbomakes.github.io/dragon-trap/', primary: true },
+      { label: 'Code', href: 'https://github.com/TimboMakes/dragon-trap' },
     ],
   },
   {
@@ -307,8 +307,8 @@ export const EARLY_EXPERIMENTS: ArchiveItem[] = [
     description:
       'First habit tracker using inline SVG, a 7-stage Bonsai, and LocalStorage persistence.',
     links: [
-      { label: 'Open', href: 'https://timboslicedmg.github.io/kaizen-garden/', primary: true },
-      { label: 'Code', href: 'https://github.com/TimboSliceDMG/kaizen-garden' },
+      { label: 'Open', href: 'https://timbomakes.github.io/kaizen-garden/', primary: true },
+      { label: 'Code', href: 'https://github.com/TimboMakes/kaizen-garden' },
     ],
   },
   {
@@ -317,7 +317,7 @@ export const EARLY_EXPERIMENTS: ArchiveItem[] = [
     description:
       'Early local guide prototype before the Supabase Postgres and Leaflet rebuild.',
     links: [
-      { label: 'V2 Code', href: 'https://github.com/TimboSliceDMG/bethlehem-wing-tracker-v2' },
+      { label: 'V2 Code', href: 'https://github.com/TimboMakes/bethlehem-wing-tracker-v2' },
     ],
   },
   {
@@ -329,7 +329,7 @@ export const EARLY_EXPERIMENTS: ArchiveItem[] = [
       { label: 'Open Viewer', href: './donut.html', primary: true },
       {
         label: 'Code',
-        href: 'https://github.com/TimboSliceDMG/TimboSliceDMG.github.io/blob/main/public/donut.html',
+        href: 'https://github.com/TimboMakes/TimboMakes.github.io/blob/main/public/donut.html',
       },
     ],
   },
@@ -339,8 +339,8 @@ export const EARLY_EXPERIMENTS: ArchiveItem[] = [
     description:
       'First batch of Blender low-poly props before moving to headless Draco compression.',
     links: [
-      { label: 'Open Viewer', href: 'https://timboslicedmg.github.io/low-poly-props-pack/', primary: true },
-      { label: 'Code', href: 'https://github.com/TimboSliceDMG/low-poly-props-pack' },
+      { label: 'Open Viewer', href: 'https://timbomakes.github.io/low-poly-props-pack/', primary: true },
+      { label: 'Code', href: 'https://github.com/TimboMakes/low-poly-props-pack' },
     ],
   },
 ];
